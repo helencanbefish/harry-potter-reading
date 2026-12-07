@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一章 The Boy Who Lived · 哈利波特原版书阅读</title>
+<meta name="description" content="哈利·波特原版书阅读：第一季读第一本《魔法石》，一章一篇。第一章《大难不死的男孩》——三段原文、六处挑句、一段手记。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="第一章 · 大难不死的男孩 | 哈利波特原版书阅读">
+<meta property="og:description" content="三段原文、六处挑句、一段手记。第一季读第一本《魔法石》。">
+<meta property="og:image" content="https://helencanbefish.github.io/harry-potter-reading/图/web/scene1.jpg">
+<style>
+  :root{
+    --paper:#FAF8F3;
+    --paper-2:#F2EEE4;
+    --paper-3:#F4F0E6;
+    --ink:#3A342B;
+    --ink-2:#6B6255;
+    --ink-3:#9A9081;
+    --green:#2C4A3E;
+    --gold:#B08B45;
+    --line:rgba(58,52,43,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper-2);
+    color:var(--ink);
+    font-family:Georgia,"Times New Roman","Songti SC","Source Han Serif SC","SimSun",serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .strip{max-width:720px;margin:0 auto;background:var(--paper);padding:0 0 76px;box-shadow:0 0 0 1px rgba(58,52,43,.06)}
+
+  /* 头部 */
+  .head{padding:68px 44px 40px;text-align:center}
+  .kicker{display:inline-block;font-size:11.5px;letter-spacing:.22em;color:var(--green);border:1px solid rgba(44,74,62,.28);padding:5px 13px;border-radius:2px}
+  .head h1{font-size:33px;font-weight:500;letter-spacing:.05em;margin:28px 0 8px;line-height:1.4}
+  .head .en{font-size:13px;letter-spacing:.16em;color:var(--ink-3);margin:0 0 34px;text-transform:uppercase}
+  .head .hook{font-size:15.5px;line-height:2.05;color:var(--ink-2);max-width:29em;margin:0 auto;text-align:left}
+  .rule{width:40px;height:1px;background:var(--gold);margin:40px auto 0;opacity:.65}
+
+  /* 音频 */
+  /* 关于这个系列 */
+  .about{margin:36px 44px 0;border-top:1px solid var(--line);padding-top:18px}
+  .about summary{cursor:pointer;font-size:11.5px;letter-spacing:.18em;color:var(--ink-3);list-style:none}
+  .about summary::-webkit-details-marker{display:none}
+  .about summary::before{content:"＋  ";color:var(--green)}
+  .about[open] summary::before{content:"－  "}
+  .about .ab{margin-top:15px;font-size:13.5px;line-height:2.05;color:var(--ink-2)}
+  .about .ab p{margin:0 0 13px}
+  .about .ab p:last-child{margin-bottom:0}
+  .about .ab b{display:block;color:var(--ink);font-weight:600;font-size:13px;margin-bottom:3px}
+
+  .audio{margin:44px 44px 0;border:1px solid var(--line);border-radius:3px;padding:13px 16px;display:flex;align-items:center;gap:15px;background:#FFFDF8}
+  .audio .play{width:34px;height:34px;border-radius:50%;border:1px solid rgba(58,52,43,.3);background:none;padding:0;cursor:pointer;position:relative;flex:0 0 auto;transition:border-color .2s}
+  .audio .play:hover{border-color:rgba(44,74,62,.55)}
+  .audio .play::after{content:"";position:absolute;left:14px;top:11px;border-left:8px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent}
+  .audio .play.playing::after{left:12px;top:11px;width:10px;height:12px;border:0;border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
+  .track{flex:1 1 auto;height:24px;display:flex;align-items:center;cursor:pointer}
+  .track .line{position:relative;width:100%;height:2px;background:rgba(58,52,43,.16)}
+  .track .fill{position:absolute;left:0;top:0;height:2px;width:0;background:var(--gold)}
+  .audio .meta{font-size:11.5px;color:var(--ink-3);letter-spacing:.06em;flex:0 0 auto;font-variant-numeric:tabular-nums}
+
+  /* 小节 */
+  .sec{padding:72px 44px 0}
+  .sec-title{font-size:12px;letter-spacing:.22em;color:var(--green);margin:0;display:flex;align-items:center;gap:12px}
+  .sec-title::after{content:"";height:1px;background:var(--line);flex:1 1 auto}
+  .sec-sub{font-size:12.5px;color:var(--ink-3);margin:14px 0 26px;line-height:1.8}
+
+  /* 人物卡 */
+  .cast{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+  .card{border:1px solid var(--line);background:#FFFDF8;border-radius:3px;padding:20px;cursor:pointer;display:flex;flex-direction:column;transition:border-color .2s}
+  .card:hover{border-color:rgba(44,74,62,.32)}
+  .card .top{display:flex;gap:14px;align-items:flex-start;flex:1 1 auto}
+  .pf{width:92px;height:92px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:var(--paper-2);border:1px solid var(--line);position:relative}
+  .pf img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.18);transform-origin:50% 42.5%}
+  .pf.empty img{display:none}
+  .pf.empty::after{content:"待补图";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:var(--ink-3);letter-spacing:.08em}
+  .card .name{font-size:16.5px;font-weight:600;margin:0 0 3px;letter-spacing:.03em}
+  .card .en-name{font-size:11.5px;color:var(--ink-3);letter-spacing:.05em;margin:0 0 9px}
+  .card .desc{font-size:12.8px;line-height:1.9;color:var(--ink-2);margin:0}
+  .card .quote{margin:0;max-height:0;overflow:hidden;transition:max-height .35s ease,margin .35s ease;font-size:12.5px;line-height:1.85;color:var(--ink-2)}
+  .card.open .quote{max-height:420px;margin:14px 0 0;padding-top:13px;border-top:1px dashed var(--line)}
+  .card .quote em{display:block;font-size:13.5px;color:var(--ink);margin-bottom:7px;line-height:1.9;font-style:normal}
+  .card .hint{font-size:10.5px;color:var(--ink-3);letter-spacing:.1em;margin:12px 0 0;flex:0 0 auto}
+  .card.open .hint{display:none}
+
+  /* 本章总括 */
+  .summary{padding:28px 44px 0}
+  .summary .lab{font-size:10.5px;letter-spacing:.22em;color:var(--gold);display:block;margin-bottom:18px}
+  .summary p{margin:0 0 16px;font-size:15.8px;line-height:2.08}
+  .summary p:last-child{margin-bottom:0}
+  .summary .turn{color:var(--green)}
+
+  /* 场景 */
+  .scene{padding:80px 0 0}
+  .scene-head{padding:0 44px 20px;display:flex;align-items:baseline;gap:13px}
+  .num{font-size:11.5px;letter-spacing:.16em;color:var(--gold);padding-bottom:2px}
+  .scene-head h2{font-size:21px;font-weight:500;margin:0;letter-spacing:.08em}
+  .scene-head .kj{font-size:11.5px;color:var(--ink-3);letter-spacing:.1em;margin-left:auto}
+  .figwrap img{width:100%;display:block}
+
+  /* 原文 */
+  .ex{padding:34px 44px 0}
+  .ex .lab2{font-size:10.5px;letter-spacing:.22em;color:var(--ink-3);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+  .zh-btn{font:inherit;font-size:10.5px;letter-spacing:.14em;color:var(--ink-3);background:none;border:1px solid rgba(58,52,43,.22);border-radius:2px;padding:3px 10px;cursor:pointer;transition:all .2s}
+  .zh-btn:hover{border-color:rgba(44,74,62,.5);color:var(--green)}
+  body.zh-off .ex .zh{display:none}
+  .legend{font-size:11.5px;line-height:1.8;color:var(--ink-3);margin:0 0 24px;padding:9px 12px;background:var(--paper-3);border-radius:2px}
+  .legend b{font-weight:400;color:var(--ink-2)}
+  .ex blockquote{margin:0 0 26px;padding-left:24px;border-left:1px solid rgba(176,139,69,.45);font-size:17px;line-height:2;color:var(--ink)}
+  .ex blockquote:last-child{margin-bottom:0}
+  .ex .zh{display:block;font-size:12.8px;line-height:1.95;color:var(--ink-3);margin-top:10px}
+  .ex .zh.miss{color:var(--ink-3);opacity:.85}
+
+  /* 生词：赭金实线 */
+  .w{text-decoration:underline;text-decoration-color:rgba(176,139,69,.8);text-decoration-thickness:1px;text-decoration-skip-ink:auto;text-underline-offset:6px;cursor:pointer;transition:background .15s}
+  .w:hover{background:rgba(176,139,69,.12)}
+
+  /* 语言点：墨绿虚线 + 上标 */
+  .j{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:rgba(44,74,62,.75);text-decoration-thickness:2px;text-decoration-skip-ink:auto;text-underline-offset:5px;cursor:pointer;transition:background .15s}
+  .j:hover{background:rgba(44,74,62,.07)}
+  .j sup{display:inline-block;font-size:11.5px;color:var(--green);margin-left:3px;text-decoration:none;vertical-align:super;font-weight:600;line-height:1.45}
+
+  /* 生词卡 */
+  #pop{position:fixed;z-index:99;max-width:290px;background:#FFFDF8;color:var(--ink);border:1px solid rgba(58,52,43,.2);border-radius:3px;padding:15px 17px;box-shadow:0 18px 40px -18px rgba(58,52,43,.55);display:none;font-size:12.8px;line-height:1.85}
+  #pop .hd{font-size:17px;letter-spacing:.02em;margin-bottom:4px}
+  #pop .ipa{font-size:12px;color:var(--ink-3);margin-bottom:9px;letter-spacing:.02em}
+  #pop .zh2{font-size:13.5px;margin-bottom:6px}
+  #pop .ext{font-size:12.2px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:9px;margin-top:9px}
+
+  /* 语言点块 */
+  .pts{padding:50px 44px 0}
+  .pt{border:1px solid var(--line);border-left:2px solid var(--green);background:#FFFDF8;padding:22px 24px;border-radius:2px;scroll-margin-top:28px}
+  .pt + .pt{margin-top:14px}
+  .pt.flash{animation:fl 1.3s ease}
+  @keyframes fl{0%{background:rgba(176,139,69,.18)}100%{background:#FFFDF8}}
+  .pt .tag{display:inline-block;font-size:12px;letter-spacing:.02em;color:var(--green);background:rgba(44,74,62,.10);padding:2px 8px;border-radius:2px;margin:0 10px 0 0;vertical-align:2px}
+  .pt .h{font-size:17.5px;line-height:1.85;margin:0 0 10px;font-weight:500}
+  .pt .b{font-size:13.8px;line-height:2.05;color:var(--ink-2);margin:0}
+  .pt .b + .b{margin-top:9px}
+  .pt .opt{font-size:12.5px;line-height:1.95;color:var(--ink-3);margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+  .pt .opt b{color:var(--ink-2);font-weight:400}
+
+  /* 手记 */
+  .note2{margin:80px 44px 0;background:var(--paper-3);padding:30px 30px 28px;border-radius:2px}
+  .note2 .lab{font-size:10.5px;letter-spacing:.22em;color:var(--gold);display:block;margin-bottom:16px}
+  .note2 p{margin:0 0 15px;font-size:15.2px;line-height:2.1;color:var(--ink)}
+  .note2 p:last-child{margin-bottom:0}
+  .note2 .draft{font-size:11px;color:var(--ink-3);letter-spacing:.06em;margin-top:18px;padding-top:12px;border-top:1px dashed rgba(58,52,43,.18)}
+
+  /* 讨论 */
+  .talk{margin:44px 44px 0;border-left:2px solid var(--green);padding:4px 0 4px 24px}
+  .talk .q{font-size:16.5px;line-height:2.1;margin:0 0 14px}
+  .talk .tip{font-size:12.5px;line-height:1.9;color:var(--ink-3);margin:0}
+
+  /* 结尾 */
+  .foot{margin:76px 44px 0;padding-top:30px;border-top:1px solid var(--line);text-align:center}
+  .foot .end{font-size:11.5px;letter-spacing:.26em;color:var(--ink-3)}
+  .foot .next{font-size:13.5px;color:var(--ink-2);margin-top:16px;letter-spacing:.04em}
+
+  @media (max-width:620px){
+    .head{padding:48px 22px 30px}
+    .head h1{font-size:26px}
+    .audio{margin:34px 22px 0}
+    .about{margin:28px 22px 0}
+    .sec{padding:56px 22px 0}
+    .cast{grid-template-columns:1fr}
+    .summary{padding:24px 22px 0}
+    .summary p{font-size:15.2px}
+    .scene{padding:62px 0 0}
+    .scene-head{padding:0 22px 16px}
+    .ex{padding:28px 22px 0}
+    .ex blockquote{font-size:16px;line-height:1.95}
+    .pts{padding:30px 22px 0}
+    .pt{padding:18px 18px}
+    .note2{margin:60px 22px 0;padding:24px 22px}
+    .talk{margin:36px 22px 0}
+    .foot{margin:56px 22px 0}
+  }
+</style>
+</head>
+<body>
+<div class="strip">
+
+  <header class="head">
+    <span class="kicker">01 Harry Potter and the Philosopher's Stone</span>
+    <h1>第一章 · 大难不死的男孩</h1>
+    <p class="en">Chapter One · The Boy Who Lived</p>
+    <p class="hook">这一章里没有主角。主角躺在一个襁褓里，睡着了，什么都不知道。我们跟着一个最讨厌魔法的人，走过他一生中最不普通的一天。</p>
+    <div class="rule"></div>
+  </header>
+
+  <details class="about">
+    <summary>关于这个系列</summary>
+    <div class="ab">
+      <p><b>为什么打算读一遍原版</b>电影都看完了，但总刷到有人说影版少了很多原著的细节，于是很想读原著。作为一个哈迷，之前还去北环拍过一支 vlog（视频号那支）。但我脑子里存着的全是电影里的场景——我想更靠近罗琳写下的那个魔法世界。所以，原著安排。</p>
+      <p><b>这个系列怎么走</b>第一季读第一本《哈利·波特与魔法石》，一章一篇，尽量每周一章。每篇挑几段我自己印象最深的原文，把生词和几句值得停一下的句子讲一讲；读完想说什么，写在最后。</p>
+      <p><b>它不是什么</b>不是精读课，不做复杂的语法讲解，也不替你把书总结完。它只是搭个台阶，让原文能读下去，剩下的交给你。如果你也恰好想读哈利·波特，或者想跟我一起读——那就一周一章，把这一季的《魔法石》读完。</p>
+    </div>
+  </details>
+
+  <div class="audio">
+    <button class="play" id="playBtn" aria-label="播放朗读"></button>
+    <div class="track" id="track"><div class="line"><div class="fill" id="fill"></div></div></div>
+    <div class="meta" id="meta">开场朗读 · 0:00</div>
+  </div>
+  <audio id="au" src="音频/ch1-opening.mp3" preload="metadata"></audio>
+
+  <!-- 人物 -->
+  <section class="sec">
+    <h2 class="sec-title">本章首次登场</h2>
+    <p class="sec-sub">点开卡片，看罗琳第一次写这个人时用的原文。</p>
+    <div class="cast">
+
+      <div class="card">
+        <div class="top">
+          <div class="pf empty"><img src="图/web/char-dursley.jpg" alt=""></div>
+          <div>
+            <h3 class="name">弗农·德思礼</h3>
+            <p class="en-name">Mr Dursley</p>
+            <p class="desc">钻头公司 Grunnings 的经理。胖大魁梧，几乎没有脖子，留着一大把胡子。最怕被别人看成不普通的人。</p>
+          </div>
+        </div>
+        <blockquote class="quote">
+          <em>“He was a big, beefy man with hardly any neck, although he did have a very large moustache.”</em>
+          他是个魁梧的胖男人，几乎没有脖子，但留着一把很大的胡子。
+        </blockquote>
+        <div class="hint">点开看原文</div>
+      </div>
+
+      <div class="card">
+        <div class="top">
+          <div class="pf empty"><img src="图/web/char-mcgonagall.jpg" alt=""></div>
+          <div>
+            <h3 class="name">米勒娃·麦格</h3>
+            <p class="en-name">Professor McGonagall</p>
+            <p class="desc">神情严厉的女士。方框眼镜的形状，正好像她变成猫时眼睛周围的花纹。黑发盘成紧髻，祖母绿斗篷。</p>
+          </div>
+        </div>
+        <blockquote class="quote">
+          <em>“…a rather severe-looking woman who was wearing square glasses exactly the shape of the markings the cat had had around its eyes.”</em>
+          一位神情相当严厉的女士，戴着一副方框眼镜——那形状正好像刚才那只猫眼睛周围的花纹。
+        </blockquote>
+        <div class="hint">点开看原文</div>
+      </div>
+
+      <div class="card">
+        <div class="top">
+          <div class="pf empty"><img src="图/web/char-dumbledore.jpg" alt=""></div>
+          <div>
+            <h3 class="name">阿不思·邓布利多</h3>
+            <p class="en-name">Professor Dumbledore</p>
+            <p class="desc">又高又瘦，非常老了。银白的长发和长须长到能塞进腰带。半月形眼镜后面是一双浅蓝发亮的眼睛。</p>
+          </div>
+        </div>
+        <blockquote class="quote">
+          <em>“He was tall, thin and very old… his hair and beard… long enough to tuck into his belt… his nose was very long and crooked, as though it had been broken at least twice.”</em>
+          他又高又瘦，非常老了……头发和胡子长到能塞进腰带……鼻子又长又歪，像断过至少两次。
+        </blockquote>
+        <div class="hint">点开看原文</div>
+      </div>
+
+      <div class="card">
+        <div class="top">
+          <div class="pf empty"><img src="图/web/char-hagrid.jpg" alt=""></div>
+          <div>
+            <h3 class="name">鲁伯·海格</h3>
+            <p class="en-name">Rubeus Hagrid</p>
+            <p class="desc">几乎有常人两倍高、五倍宽。蓬乱的黑头发和胡子把大半张脸都遮住了，手有垃圾桶盖那么大。</p>
+          </div>
+        </div>
+        <blockquote class="quote">
+          <em>“He was almost twice as tall as a normal man and at least five times as wide… long tangles of bushy black hair and beard hid most of his face, he had hands the size of dustbin lids.”</em>
+          他几乎有常人两倍高，至少五倍宽……蓬乱纠结的黑头发和胡子遮住了大半张脸，手有垃圾桶盖那么大。
+        </blockquote>
+        <div class="hint">点开看原文</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 本章 -->
+  <section>
+    <div class="summary">
+      <span class="lab">本 章</span>
+      <p>故事从一个再普通不过的早晨开始。一个坚信一切正常的人出门上班，一路上遇见猫看地图、穿斗篷的陌生人、成群飞过天空的猫头鹰——他一样一样把它们屏蔽掉：是光线，是年轻人赶时髦，是我没看见。</p>
+      <p>到了夜里，两个人（后来是三个人）站到他家街口的拐角，把这一章最重要的事一件一件说出来：谁倒了，谁没活下来，孩子怎么办。全书最重要的背景，没有一句是用叙述交代的，全靠对话。</p>
+      <p>最后，孩子被放在门口的石阶上，一封信塞在毯子边。他睡着，不知道自己特别，不知道自己有名，不知道几个小时后会被一声尖叫吵醒。而此刻，全国各地的人正秘密地聚会，为他而庆贺……</p>
+      <p class="turn">第一章的力气全在“他不知道”上。读者知道，全魔法世界知道，唯独躺在门口的这个孩子不知道。</p>
+    </div>
+  </section>
+
+  <!-- 场景 1 -->
+  <section class="scene">
+    <div class="scene-head"><span class="num">01</span><h2>女贞路上的一天</h2><span class="kj">清晨</span></div>
+    <div class="figwrap"><img src="图/web/scene1.jpg" alt="清晨的女贞路，虎斑猫坐在矮墙上"></div>
+    <div class="ex">
+      <div class="lab2"><span>原 文</span><button class="zh-btn" id="zhBtn">译 文 · 开</button></div>
+      <div class="legend"><b>赭色实线</b>＝生词，点开看释义　·　<b>墨绿点线 + 数字</b>＝这句有说明，点击直达</div>
+      <blockquote>He noticed the first sign of something peculiar – a cat reading a map. … There was a <span class="w" data-w="tabby">tabby</span> cat standing on the corner of Privet Drive, but there wasn’t a map in sight.
+        <span class="zh">他注意到第一件古怪的事——一只猫在看地图。……拐角那儿站着一只虎斑猫，可地图不见踪影。</span>
+      </blockquote>
+      <blockquote><a class="j" href="#pt1">What could he have been thinking of? It must have been a trick of the light. Mr Dursley blinked and stared at the cat. It stared back.<sup>①</sup></a>
+        <span class="zh">他刚才到底在想什么？一定是光线骗了眼睛。德思礼先生眨眨眼，盯着那只猫。猫也盯着他。</span>
+      </blockquote>
+      <blockquote>…cats couldn’t read maps or signs. Mr Dursley gave himself a little shake and put the cat out of his mind.
+        <span class="zh">……猫不会看地图，也不会看路牌。德思礼先生抖了抖自己，把那只猫从脑子里赶出去。</span>
+      </blockquote>
+      <blockquote>“Rejoice, for You-Know-Who has gone at last! Even Muggles like yourself should be celebrating, this happy, happy day!”
+        <span class="zh">“高兴起来吧，那个连名字都不能提的人终于倒了！连你这样的麻瓜也该庆祝，这么快乐、这么快乐的一天！”</span>
+      </blockquote>
+      <blockquote>Mr Dursley, however, had <a class="j" href="#pt1b">a perfectly normal, owl-free morning<sup>②</sup></a>.
+        <span class="zh">不过，德思礼先生度过了一个完全正常、没有猫头鹰的上午。</span>
+      </blockquote>
+    </div>
+    <div class="pts">
+      <div class="pt" id="pt1">
+        <p class="h"><span class="tag">①</span>It must have been a trick of the light.</p>
+        <p class="b">must have + 过去分词，是对已经发生的事做肯定推测：一定有、一定是。上一句是德思礼先生问自己 <em>What could he have been thinking of?</em>（我刚才在想什么），用的是 could have；下一句自己给出答案，换成 must have。</p>
+        <p class="b">同一个人心里的话，从“可能”变成“一定是”，中间只换了一个词。</p>
+      </div>
+      <div class="pt" id="pt1b">
+        <p class="h"><span class="tag">②</span>a perfectly normal, owl-free morning</p>
+        <p class="b">-free 是个很能产词的尾巴：sugar-free（无糖）、trouble-free（没麻烦）、carefree（无忧无虑）。</p>
+        <p class="b">owl-free 是罗琳自己造的词，字面是“没有猫头鹰的”，意思就是这一上午什么怪事也没发生。前面的 perfectly 是“完全、百分之百”。整句话在强调这个上午正常得不能再正常——而读者刚看过一群猫头鹰飞过天空。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 场景 2 -->
+  <section class="scene">
+    <div class="scene-head"><span class="num">02</span><h2>深夜的会面</h2><span class="kj">当夜</span></div>
+    <div class="figwrap"><img src="图/web/scene2.jpg" alt="深夜，邓布利多站在矮墙边对着虎斑猫说话"></div>
+    <div class="ex">
+      <div class="lab2"><span>原 文</span><button class="zh-btn" id="zhBtn2">译 文 · 开</button></div>
+      <blockquote>“<a class="j" href="#pt2">Fancy seeing you here, Professor McGonagall<sup>③</sup></a>.” He turned to smile at the tabby, but it had gone.
+        <span class="zh">“真没想到在这儿见到你，麦格教授。”他转过头想对那只虎斑猫笑，可它已经不见了。</span>
+      </blockquote>
+      <blockquote>Instead he was smiling at a rather severe-looking woman who was wearing square glasses exactly the shape of the markings the cat had had around its eyes.
+        <span class="zh">他对着的是一位神情相当严厉的女士，戴着一副方框眼镜——那形状正好像刚才那只猫眼睛周围的花纹。</span>
+      </blockquote>
+      <blockquote>“My dear Professor, <a class="j" href="#pt2b">I’ve never seen a cat sit so <span class="w" data-w="stiffly">stiffly</span><sup>④</sup></a>.”
+        <span class="zh">“亲爱的教授，我从没见过一只猫坐得这么僵。”</span>
+      </blockquote>
+      <blockquote>“You’d be stiff if you’d been sitting on a brick wall all day,” said Professor McGonagall.
+        <span class="zh">“你要是也在砖墙上坐一整天，你也会僵的。”麦格教授说。</span>
+      </blockquote>
+      <blockquote>…a curiously shaped cut, like a <span class="w" data-w="bolt">bolt</span> of lightning. … “He’ll have that scar for ever.”
+        <span class="zh">……一道形状古怪的伤，像一道闪电。……“那道疤会跟他一辈子。”</span>
+      </blockquote>
+      <blockquote>“Couldn’t you do something about it, Dumbledore?” “Even if I could, I wouldn’t. <a class="j" href="#pt2c">Scars can come in useful.<sup>⑤</sup></a>”
+        <span class="zh">“你不能想想办法吗，邓布利多？”“就算能，我也不做。疤有时候派得上用场。”</span>
+      </blockquote>
+    </div>
+    <div class="pts">
+      <div class="pt" id="pt2">
+        <p class="h"><span class="tag">③</span>Fancy seeing you here, Professor McGonagall.</p>
+        <p class="b">字面是“想象一下在这儿见到你”，实际就是中文的“好巧”。fancy 后面接 -ing 形式。</p>
+        <p class="b">这句话在英式口语里很常见，语气轻松，带点玩笑——邓布利多深夜站在女贞路上，开口第一句是这样的招呼，说明他和麦格教授很熟，也说明他此刻并不紧张。</p>
+      </div>
+      <div class="pt" id="pt2b">
+        <p class="h"><span class="tag">④</span>I’ve never seen a cat sit so stiffly.</p>
+        <p class="b">see 后面接人做某事，用动词原形：see sb do sth，指的是看见了整个动作；如果看见的是正在做，就用 doing（see sb doing sth）。</p>
+        <p class="b">麦格教授的回答 <em>You’d be stiff if you’d been sitting on a brick wall all day</em> 把时间分成两截：过去一整天坐在砖墙上，和现在的结果“你也会僵”。英文用一句装下，中文通常要拆成两句。</p>
+      </div>
+      <div class="pt" id="pt2c">
+        <p class="h"><span class="tag">⑤</span>Scars can come in useful.</p>
+        <p class="b">come in useful ＝ 派得上用场，美式英语里更常说 come in handy。</p>
+        <p class="b">前面刚说完那道疤会跟哈利一辈子，气氛正重，邓布利多接了一句关于疤的玩笑——他还说起自己左膝上有一道，形状和伦敦地铁图一模一样。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 场景 3 -->
+  <section class="scene">
+    <div class="scene-head"><span class="num">03</span><h2>台阶上的那一夜</h2><span class="kj">午夜</span></div>
+    <div class="figwrap"><img src="图/web/scene3.jpg" alt="门口石阶上的襁褓与信"></div>
+    <div class="ex">
+      <div class="lab2"><span>原 文</span><button class="zh-btn" id="zhBtn3">译 文 · 开</button></div>
+      <blockquote>“Good luck, Harry,” he murmured. He turned on his heel and with a swish of his cloak he was gone.
+        <span class="zh">“祝你好运，哈利。”他低声说。他脚跟一转，斗篷一扫，人就不见了。</span>
+      </blockquote>
+      <blockquote>A breeze ruffled the neat hedges of Privet Drive, which lay silent and tidy under the <span class="w" data-w="inky">inky</span> sky, the very last place you would expect astonishing things to happen.
+        <span class="zh">一阵风吹动了女贞路修剪整齐的树篱。这条街静静地躺在墨蓝的夜空下，是全世界最不可能发生惊人的事情的地方。</span>
+      </blockquote>
+      <blockquote><a class="j" href="#pt3">One small hand closed on the letter beside him and he slept on, not knowing he was special, not knowing he was famous, not knowing he would be woken in a few hours’ time by Mrs Dursley’s scream…<sup>⑥</sup></a>
+        <span class="zh">他的一只小手抓住了身边那封信，就这样睡了过去——不知道自己特别，不知道自己有名，也不知道几个小时后会被德思礼太太的一声尖叫吵醒……</span>
+      </blockquote>
+      <blockquote>…people meeting in secret all over the country were <span class="w" data-w="holding up">holding up</span> their glasses and saying in hushed voices: “To Harry Potter – the boy who lived!”
+        <span class="zh">……全国各地秘密聚会的人正举起酒杯，压低声音说：“为哈利·波特——大难不死的男孩！”</span>
+      </blockquote>
+    </div>
+    <div class="pts">
+      <div class="pt" id="pt3">
+        <p class="h"><span class="tag">⑥</span>not knowing… not knowing… not knowing…</p>
+        <p class="b">罗琳连着用了三次 not knowing，都接在同一句后面：不知道自己特别，不知道自己有名，不知道自己几小时后会被德思礼太太的尖叫吵醒。</p>
+        <p class="b">三句排在一起，读者知道的比他多得多。这一章的最后一句话就是靠这个收住的。</p>
+        <p class="b">自己写的时候，最后一个也可以换成 nor that，句尾会更收一点。用三个 not knowing 可以这样写：<em>She kept the letter in a drawer for years, not knowing it would matter, not knowing her daughter would one day ask about it, not knowing the answer was already inside.</em>（她把这封信在抽屉里放了很多年，不知道它会有用，不知道女儿有一天会问起，也不知道答案其实就在里面。）</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 手记 -->
+  <section>
+    <div class="note2">
+      <span class="lab">手 记</span>
+      <p>这一章我读了两遍。第一遍跟着德思礼先生走，觉得好笑；第二遍才发现，从头到尾没有一个人问过这个孩子。</p>
+      <p>他被放在门口，被决定住进哪户人家，被安排以后怎么长大，被全国各地的人举杯祝贺——这些都是别人做的。他自己只是在睡。</p>
+      <p>德思礼一家就像身边的一些家庭：有着不错的社会地位，循规蹈矩，认为世界有一套既定的运行规则，对规则之外的事视而不见，而且非常排斥。小时候读，只觉得他们是故事里小丑一样的角色，用来反衬魔法世界的非比寻常，也反衬主角团的勇敢；长大以后才发现，原来德思礼一家才是世界的大多数。</p>
+      <p>我们谈一个人的一生，常常从他记事、能说话、能自己选的时候算起。可在那之前，那些没经过他同意的安排，已经把他放到了一个特定位置上。</p>
+      <p>而做这些安排的人并不是恶意的。邓布利多把他放在女贞路，是为了让他活下来。善意和“没有一个人问过他的意见”这两件事同时成立——有时候，这一点比单纯的恶意更难办。</p>
+    </div>
+  </section>
+
+  <!-- 讨论 -->
+  <section>
+    <div class="talk">
+      <p class="q">德思礼一家害怕被人发现跟奇怪的事有关系。他们宁可被人当成无聊的人，也不要被当成特别的人。人们为什么会那么害怕成为一个特别的人呢？你也会有这样的时刻吗？</p>
+      <p class="tip">Feel free to leave your comments.</p>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div class="end">第 一 章 · 完</div>
+    <div class="next">下一章 · 消失的玻璃（The Vanishing Glass）</div>
+  </div>
+
+</div>
+
+<div id="pop"></div>
+
+<script>
+(function(){
+  var au = document.getElementById('au'), btn = document.getElementById('playBtn'),
+      fill = document.getElementById('fill'), track = document.getElementById('track'),
+      meta = document.getElementById('meta');
+  function mmss(s){ if(!isFinite(s)) return '0:00'; var m = Math.floor(s/60), x = Math.floor(s%60); return m + ':' + (x<10?'0':'') + x; }
+  btn.addEventListener('click', function(){
+    if (au.paused) { au.play(); } else { au.pause(); }
+  });
+  au.addEventListener('play', function(){ btn.classList.add('playing'); });
+  au.addEventListener('pause', function(){ btn.classList.remove('playing'); });
+  au.addEventListener('loadedmetadata', function(){ meta.textContent = '开场朗读 · ' + mmss(au.duration); });
+  au.addEventListener('timeupdate', function(){
+    if (au.duration) fill.style.width = (au.currentTime / au.duration * 100) + '%';
+    meta.textContent = mmss(au.currentTime) + ' / ' + mmss(au.duration);
+  });
+  track.addEventListener('click', function(e){
+    var r = track.getBoundingClientRect();
+    var p = (e.clientX - r.left) / r.width;
+    if (au.duration) au.currentTime = Math.max(0, Math.min(1, p)) * au.duration;
+  });
+
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('click', function(){ c.classList.toggle('open'); });
+  });
+
+  // 译文开关
+  var zhBtns = document.querySelectorAll('.zh-btn');
+  function paintZh(on){
+    document.body.classList.toggle('zh-off', !on);
+    zhBtns.forEach(function(b){ b.textContent = on ? '译 文 · 开' : '译 文 · 关'; });
+  }
+  var zhSaved = null;
+  try { zhSaved = localStorage.getItem('hp_ch1_zh'); } catch (err) {}
+  paintZh(zhSaved !== 'off');
+  zhBtns.forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var on = document.body.classList.contains('zh-off');
+      paintZh(on);
+      try { localStorage.setItem('hp_ch1_zh', on ? 'on' : 'off'); } catch (err) {}
+    });
+  });
+
+  document.querySelectorAll('.pf img').forEach(function(img){
+    function ok(){ img.parentNode.classList.remove('empty'); }
+    function bad(){ img.parentNode.classList.add('empty'); }
+    img.addEventListener('load', ok);
+    img.addEventListener('error', bad);
+    if (img.complete) { (img.naturalWidth > 0) ? ok() : bad(); }
+  });
+
+  // 语言点跳转
+  document.querySelectorAll('.j').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href').slice(1);
+      var t = document.getElementById(id);
+      if (!t) return;
+      e.preventDefault();
+      t.scrollIntoView({behavior:'smooth', block:'center'});
+      t.classList.remove('flash');
+      void t.offsetWidth;
+      t.classList.add('flash');
+    });
+  });
+
+  var DICT = {
+    'tabby': {ipa:'/ˈtæbi/', pos:'n.', zh:'虎斑猫；有条纹的猫', ext:'形容词义是“有条纹的”，也用来形容布料。本章开头那只一直坐在墙上的猫就是它。'},
+    'stiffly': {ipa:'/ˈstɪfli/', pos:'adv.', zh:'僵硬地；不自然地', ext:'形容词是 stiff（僵硬的、生硬的）。邓布利多就是靠“坐得太僵”认出这只猫是麦格教授的。'},
+    'bolt': {ipa:'/bəʊlt/', pos:'n.', zh:'闪电；（另义）门闩、螺栓', ext:'a bolt of lightning 是“一道闪电”的固定说法，那几道折线的形状本身就叫 bolt。'},
+    'inky': {ipa:'/ˈɪŋki/', pos:'adj.', zh:'墨黑的，漆黑的', ext:'ink（墨水）加 -y 变成形容词。写夜色很好用：the inky sky。'},
+    'holding up': {ipa:'/ˌhəʊldɪŋ ˈʌp/', pos:'词组', zh:'举起；举着', ext:'hold up 还有“耽搁”“（雨）停了”的意思。这里是举起酒杯。'}
+  };
+  var pop = document.getElementById('pop');
+  function hidePop(){ pop.style.display = 'none'; }
+  document.querySelectorAll('.w').forEach(function(w){
+    w.addEventListener('click', function(e){
+      e.stopPropagation(); e.preventDefault();
+      var key = w.getAttribute('data-w'), d = DICT[key];
+      if (!d) return;
+      pop.innerHTML = '<div class="hd">' + key + '</div>'
+        + '<div class="ipa">' + d.ipa + '&nbsp;&nbsp;' + d.pos + '</div>'
+        + '<div class="zh2">' + d.zh + '</div>'
+        + (d.ext ? '<div class="ext">' + d.ext + '</div>' : '');
+      pop.style.display = 'block';
+      var r = w.getBoundingClientRect();
+      var pw = Math.min(290, window.innerWidth - 32);
+      pop.style.width = pw + 'px';
+      pop.style.left = Math.min(Math.max(12, r.left), window.innerWidth - pw - 12) + 'px';
+      pop.style.top = (r.bottom + 10) + 'px';
+      var ph = pop.offsetHeight;
+      if (r.bottom + 10 + ph > window.innerHeight - 12) {
+        pop.style.top = Math.max(12, r.top - ph - 10) + 'px';
+      }
+    });
+  });
+  document.addEventListener('click', hidePop);
+  window.addEventListener('scroll', hidePop, {passive:true});
+})();
+</script>
+</body>
+</html>
