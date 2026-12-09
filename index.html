@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -125,7 +125,11 @@
 
   /* 生词卡 */
   #pop{position:fixed;z-index:99;max-width:290px;background:#FFFDF8;color:var(--ink);border:1px solid rgba(58,52,43,.2);border-radius:3px;padding:15px 17px;box-shadow:0 18px 40px -18px rgba(58,52,43,.55);display:none;font-size:12.8px;line-height:1.85}
-  #pop .hd{font-size:17px;letter-spacing:.02em;margin-bottom:4px}
+  #pop .hd{font-size:17px;letter-spacing:.02em;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+  #pop .say{flex:0 0 auto;width:24px;height:24px;padding:0;border:1px solid rgba(176,139,69,.45);border-radius:50%;background:none;color:var(--gold);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .18s}
+  #pop .say:hover{background:rgba(176,139,69,.12)}
+  #pop .say.on{background:rgba(176,139,69,.2);border-color:rgba(176,139,69,.75)}
+  #pop .say svg{width:12px;height:12px;display:block}
   #pop .ipa{font-size:12px;color:var(--ink-3);margin-bottom:9px;letter-spacing:.02em}
   #pop .zh2{font-size:13.5px;margin-bottom:6px}
   #pop .ext{font-size:12.2px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:9px;margin-top:9px}
@@ -337,7 +341,7 @@
     <div class="figwrap"><img src="图/web/scene1.jpg" alt="清晨的女贞路，虎斑猫坐在矮墙上"></div>
     <div class="ex">
       <div class="lab2"><span>原 文</span><button class="zh-btn" id="zhBtn">译 文 · 开</button></div>
-      <div class="legend"><b>赭色实线</b>＝生词，点开看释义　·　<b>墨绿点线 + 数字</b>＝这句有说明，点击直达</div>
+      <div class="legend"><b>赭色实线</b>＝生词，点开看释义、听发音　·　<b>墨绿点线 + 数字</b>＝这句有说明，点击直达</div>
       <blockquote>He noticed the first sign of something peculiar – a cat reading a map. … There was a <span class="w" data-w="tabby">tabby</span> cat standing on the corner of Privet Drive, but there wasn’t a map in sight.
         <span class="zh">他注意到第一件古怪的事——一只猫在看地图。……拐角那儿站着一只虎斑猫，可地图不见踪影。</span>
       </blockquote>
@@ -538,12 +542,51 @@
   });
 
   var DICT = {
-    'tabby': {ipa:'/ˈtæbi/', pos:'n.', zh:'虎斑猫；有条纹的猫', ext:'形容词义是“有条纹的”，也用来形容布料。本章开头那只一直坐在墙上的猫就是它。'},
-    'stiffly': {ipa:'/ˈstɪfli/', pos:'adv.', zh:'僵硬地；不自然地', ext:'形容词是 stiff（僵硬的、生硬的）。邓布利多就是靠“坐得太僵”认出这只猫是麦格教授的。'},
-    'bolt': {ipa:'/bəʊlt/', pos:'n.', zh:'闪电；（另义）门闩、螺栓', ext:'a bolt of lightning 是“一道闪电”的固定说法，那几道折线的形状本身就叫 bolt。'},
-    'inky': {ipa:'/ˈɪŋki/', pos:'adj.', zh:'墨黑的，漆黑的', ext:'ink（墨水）加 -y 变成形容词。写夜色很好用：the inky sky。'},
-    'holding up': {ipa:'/ˌhəʊldɪŋ ˈʌp/', pos:'词组', zh:'举起；举着', ext:'hold up 还有“耽搁”“（雨）停了”的意思。这里是举起酒杯。'}
+    'tabby': {au:'音频/words/tabby.mp3', ipa:'/ˈtæbi/', pos:'n.', zh:'虎斑猫；有条纹的猫', ext:'形容词义是“有条纹的”，也用来形容布料。本章开头那只一直坐在墙上的猫就是它。'},
+    'stiffly': {au:'音频/words/stiffly.mp3', ipa:'/ˈstɪfli/', pos:'adv.', zh:'僵硬地；不自然地', ext:'形容词是 stiff（僵硬的、生硬的）。邓布利多就是靠“坐得太僵”认出这只猫是麦格教授的。'},
+    'bolt': {au:'音频/words/bolt.mp3', ipa:'/bəʊlt/', pos:'n.', zh:'闪电；（另义）门闩、螺栓', ext:'a bolt of lightning 是“一道闪电”的固定说法，那几道折线的形状本身就叫 bolt。'},
+    'inky': {au:'音频/words/inky.mp3', ipa:'/ˈɪŋki/', pos:'adj.', zh:'墨黑的，漆黑的', ext:'ink（墨水）加 -y 变成形容词。写夜色很好用：the inky sky。'},
+    'holding up': {au:'音频/words/hold.mp3', ipa:'/ˌhəʊldɪŋ ˈʌp/', pos:'词组', zh:'举起；举着', ext:'hold up 还有“耽搁”“（雨）停了”的意思。这里是举起酒杯。'}
   };
+  // 发音：用浏览器自带语音，优先英式
+  var VOICE = null, CAN_SPEAK = ('speechSynthesis' in window);
+  function pickVoice(){
+    if (!CAN_SPEAK) return;
+    var vs = window.speechSynthesis.getVoices() || [];
+    var gb = vs.filter(function(v){ return /^en[-_]gb/i.test(v.lang); });
+    var en = vs.filter(function(v){ return /^en/i.test(v.lang); });
+    VOICE = gb[0] || en[0] || null;
+  }
+  if (CAN_SPEAK) {
+    pickVoice();
+    window.speechSynthesis.addEventListener('voiceschanged', pickVoice);
+  }
+  function speakSys(text, btn){
+    if (!CAN_SPEAK || !btn) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB'; u.rate = 0.9; u.pitch = 1;
+    if (VOICE) u.voice = VOICE;
+    u.onstart = function(){ btn.classList.add('on'); };
+    u.onend = function(){ btn.classList.remove('on'); };
+    u.onerror = function(){ btn.classList.remove('on'); };
+    window.speechSynthesis.speak(u);
+  }
+  // 优先放预生成的音频（与开场朗读同一个声音），放不了才退回系统语音
+  var curAudio = null;
+  function playWord(key, btn, path){
+    if (!btn) return;
+    if (!path) { speakSys(key, btn); return; }
+    try { if (curAudio) { curAudio.pause(); } } catch (err) {}
+    var a = new Audio(path);
+    curAudio = a;
+    btn.classList.add('on');
+    a.onended = function(){ btn.classList.remove('on'); };
+    a.onerror = function(){ btn.classList.remove('on'); speakSys(key, btn); };
+    var p = a.play();
+    if (p && p.catch) { p.catch(function(){ btn.classList.remove('on'); speakSys(key, btn); }); }
+  }
+
   var pop = document.getElementById('pop');
   function hidePop(){ pop.style.display = 'none'; }
   document.querySelectorAll('.w').forEach(function(w){
@@ -551,7 +594,9 @@
       e.stopPropagation(); e.preventDefault();
       var key = w.getAttribute('data-w'), d = DICT[key];
       if (!d) return;
-      pop.innerHTML = '<div class="hd">' + key + '</div>'
+      pop.innerHTML = '<div class="hd">' + key
+        + '<button class="say" type="button" aria-label="发音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.6L13 19V5L7.6 9.5H4z"/><path d="M16.6 8.6a5 5 0 0 1 0 6.8"/><path d="M19 6.2a8.4 8.4 0 0 1 0 11.6"/></svg></button>'
+        + '</div>'
         + '<div class="ipa">' + d.ipa + '&nbsp;&nbsp;' + d.pos + '</div>'
         + '<div class="zh2">' + d.zh + '</div>'
         + (d.ext ? '<div class="ext">' + d.ext + '</div>' : '');
@@ -564,6 +609,13 @@
       var ph = pop.offsetHeight;
       if (r.bottom + 10 + ph > window.innerHeight - 12) {
         pop.style.top = Math.max(12, r.top - ph - 10) + 'px';
+      }
+      var say = pop.querySelector('.say');
+      if (say) {
+        say.addEventListener('click', function(ev){
+          ev.stopPropagation(); ev.preventDefault();
+          playWord(key, say, d.au);
+        });
       }
     });
   });
