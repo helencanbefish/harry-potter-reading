@@ -130,7 +130,7 @@
   .say:hover{background:rgba(176,139,69,.12)}
   .say.on{background:rgba(176,139,69,.2);border-color:rgba(176,139,69,.75)}
   .say svg{width:12px;height:12px;display:block}
-  #pop .phr{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink);margin:2px 0 9px}
+  #pop .phr{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink);margin:8px 0 0}
   #pop .phr .say{width:22px;height:22px}
   .pt .h .say{width:22px;height:22px;vertical-align:middle;margin-left:9px;transform:translateY(-1px)}
   #pop .ipa{font-size:12px;color:var(--ink-3);margin-bottom:9px;letter-spacing:.02em}
@@ -252,7 +252,7 @@
     <div class="track" id="track"><div class="line"><div class="fill" id="fill"></div></div></div>
     <div class="meta" id="meta">开场朗读 · 0:00</div>
   </div>
-  <audio id="au" src="音频/ch1-opening.mp3" preload="metadata"></audio>
+  <audio id="au" src="音频/ch1-opening.mp3" preload="auto"></audio>
 
   <!-- 人物 -->
   <section class="sec">
@@ -607,6 +607,19 @@
     });
   });
 
+  // 预取：正文读着的时候就把本章音频拉到本地，点的时候不用等
+  (function(){
+    var list = ['音频/ch1-opening.mp3'], keep = [];
+    Object.keys(DICT).forEach(function(k){ if (DICT[k] && DICT[k].au) list.push(DICT[k].au); });
+    document.querySelectorAll('.pt').forEach(function(pt, i){ list.push('音频/lines/lp' + (i + 1) + '.mp3'); });
+    function go(){
+      list.forEach(function(u){
+        try { var a = new Audio(); a.preload = 'auto'; a.src = u; keep.push(a); } catch (err) {}
+      });
+    }
+    if ('requestIdleCallback' in window) { requestIdleCallback(go, {timeout: 2500}); } else { setTimeout(go, 1200); }
+  })();
+
   var pop = document.getElementById('pop');
   function hidePop(){ pop.style.display = 'none'; }
   document.querySelectorAll('.w').forEach(function(w){
@@ -616,8 +629,8 @@
       if (!d) return;
       pop.innerHTML = '<div class="hd">' + key + '</div>'
         + '<div class="ipa">' + d.ipa + '&nbsp;&nbsp;' + d.pos + '</div>'
-        + (d.phr ? '<div class="phr">' + d.phr + SAYSVG + '</div>' : '')
         + '<div class="zh2">' + d.zh + '</div>'
+        + (d.phr ? '<div class="phr">' + d.phr + SAYSVG + '</div>' : '')
         + (d.ext ? '<div class="ext">' + d.ext + '</div>' : '');
       pop.style.display = 'block';
       var r = w.getBoundingClientRect();
