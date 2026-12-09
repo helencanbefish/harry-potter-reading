@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -179,7 +179,38 @@
     .talk{margin:36px 22px 0}
     .foot{margin:56px 22px 0}
   }
-</style>
+  /* ===== 魔法版定稿（2026-12-08）：字体 + 一条魔杖分割线 + 逐字入场 ===== */
+  @font-face{font-family:"HP Title CN";src:url("字体/hp-title-cn.woff2") format("woff2");font-display:swap}
+  @font-face{font-family:"HP Title EN";src:url("字体/hp-title-en.woff2") format("woff2");font-display:swap}
+  .head h1{font-family:"HP Title CN",Georgia,"Songti SC","Source Han Serif SC",serif;font-size:38px;font-weight:400;letter-spacing:.08em;line-height:1.52}
+  .head .en{font-family:"HP Title EN",Georgia,serif;font-size:14px;letter-spacing:.18em;text-transform:none}
+
+  /* 唯一的一条分割线：页头与「关于这个系列」之间 */
+  .about{margin:0 44px 0;border-top:0;padding-top:18px}
+  .orn{display:flex;align-items:center;gap:12px;margin:34px 44px 26px;color:#A87F33}
+  .orn>span{flex:1 1 auto;height:1px}
+  .orn>span:first-child{background:linear-gradient(90deg,transparent,rgba(168,127,51,.4))}
+  .orn>span:last-child{background:linear-gradient(90deg,rgba(168,127,51,.4),transparent)}
+  .orn svg{display:block;flex:0 0 auto}
+
+  .scene-head h2{letter-spacing:.14em;font-size:20.5px}
+  .scene-head .num{position:relative;padding-left:16px;color:var(--gold)}
+  .scene-head .num::before{content:"";position:absolute;left:0;top:50%;width:9px;height:1px;background:currentColor;opacity:.55}
+  .sec-title{letter-spacing:.26em}
+
+  @media (prefers-reduced-motion: no-preference){
+    .head .kicker{opacity:0;animation:fadeUp .8s cubic-bezier(.22,.61,.36,1) .05s forwards}
+    .head h1 .ch{display:inline-block;opacity:0;transform:translateY(11px);filter:blur(5px);animation:chIn .72s cubic-bezier(.2,.72,.3,1) forwards}
+    .head .en{opacity:0;animation:fadeUp .8s ease 1.02s forwards}
+    .head .hook{opacity:0;animation:fadeUp .9s ease 1.18s forwards}
+    .head .rule{width:0;opacity:.65;animation:draw .8s ease 1.5s forwards}
+    .head .dust{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--gold);opacity:0;animation:twinkle 2.4s ease-in-out 1.3s forwards;pointer-events:none}
+  }
+  .head{position:relative}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+  @keyframes chIn{to{opacity:1;transform:none;filter:blur(0)}}
+  @keyframes draw{to{width:40px}}
+  @keyframes twinkle{0%{opacity:0;transform:scale(.4)}45%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}</style>
 </head>
 <body>
 <div class="strip">
@@ -190,8 +221,15 @@
     <p class="en">Chapter One · The Boy Who Lived</p>
     <p class="hook">这一章里没有主角。主角躺在一个襁褓里，睡着了，什么都不知道。我们跟着一个最讨厌魔法的人，走过他一生中最不普通的一天。</p>
     <div class="rule"></div>
+    <i class="dust" style="left:22%;top:38%"></i><i class="dust" style="left:76%;top:30%;animation-delay:1.62s"></i>
   </header>
 
+<div class="orn"><span></span><svg width="118" height="32" viewBox="0 0 100 28" aria-hidden="true">
+  <path d="M6 24 L52 9" stroke="#3A342B" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M50.5 9.6 L56 7.8" stroke="#A87F33" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M44 5.2 A 16 16 0 0 1 66 8.4" stroke="#A87F33" stroke-width="1.3" fill="none" opacity=".45"/>
+  <path d="M72 3.6 l2.4 4.8 4.8 2.4 -4.8 2.4 -2.4 4.8 -2.4-4.8 -4.8-2.4 4.8-2.4z" fill="#A87F33"/>
+</svg><span></span></div>
   <details class="about">
     <summary>关于这个系列</summary>
     <div class="ab">
@@ -531,5 +569,18 @@
   window.addEventListener('scroll', hidePop, {passive:true});
 })();
 </script>
+<script>
+(function(){
+  var h=document.querySelector('.head h1'); if(!h) return;
+  var t=h.textContent.trim(), frag=document.createDocumentFragment();
+  for(var i=0;i<t.length;i++){
+    var s=document.createElement('span'); s.className='ch'; s.textContent=t[i];
+    s.style.animationDelay=(0.28+i*0.07)+'s';
+    frag.appendChild(s);
+  }
+  h.textContent=''; h.appendChild(frag);
+})();
+</script>
 </body>
 </html>
+
