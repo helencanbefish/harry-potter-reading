@@ -284,7 +284,7 @@
 
       <div class="card">
         <div class="top">
-          <div class="pf empty"><img src="图/web/char-harry.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div class="pf empty"><picture><source srcset="图/web/webp/char-harry.webp" type="image/webp"><img src="图/web/char-harry.jpg" alt="" loading="lazy" decoding="async"></picture></div>
           <div>
             <h3 class="name">哈利·波特</h3>
             <p class="en-name">Harry Potter</p>
@@ -300,7 +300,7 @@
 
       <div class="card">
         <div class="top">
-          <div class="pf empty"><img src="图/web/char-dudley.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div class="pf empty"><picture><source srcset="图/web/webp/char-dudley.webp" type="image/webp"><img src="图/web/char-dudley.jpg" alt="" loading="lazy" decoding="async"></picture></div>
           <div>
             <h3 class="name">达力·德思礼</h3>
             <p class="en-name">Dudley Dursley</p>
@@ -316,7 +316,7 @@
 
       <div class="card">
         <div class="top">
-          <div class="pf empty"><img src="图/web/char-petunia.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div class="pf empty"><picture><source srcset="图/web/webp/char-petunia.webp" type="image/webp"><img src="图/web/char-petunia.jpg" alt="" loading="lazy" decoding="async"></picture></div>
           <div>
             <h3 class="name">佩妮·德思礼</h3>
             <p class="en-name">Aunt Petunia</p>
@@ -357,7 +357,7 @@
   <!-- 场景 1 -->
   <section class="scene">
     <div class="scene-head"><span class="num">01</span><h2>生日这天早上<em class="sen">On the Birthday Morning</em></h2><span class="kj">女贞路<em class="ken">Privet Drive</em></span></div>
-    <div class="figwrap"><img src="图/web/scene1.jpg" alt="清晨的厨房，桌上堆满礼物，一个瘦小的男孩在煎蛋" loading="lazy" decoding="async"></div>
+    <div class="figwrap"><picture><source srcset="图/web/webp/scene1.webp" type="image/webp"><img src="图/web/scene1.jpg" alt="清晨的厨房，桌上堆满礼物，一个瘦小的男孩在煎蛋" loading="lazy" decoding="async"></picture></div>
     <div class="ex">
       <div class="lab2"><span>原 文</span><button class="zh-btn">译 文 · 开</button></div>
       <div class="legend"><b>赭色实线</b>＝生词，点开看释义、听发音　·　<b>墨绿点线 + 数字</b>＝这句有说明，点击直达；旁边有喇叭的能听原文</div>
@@ -412,7 +412,7 @@
   <!-- 场景 2 -->
   <section class="scene">
     <div class="scene-head"><span class="num">02</span><h2>爬虫馆<em class="sen">At the Reptile House</em></h2><span class="kj">动物园<em class="ken">The Zoo</em></span></div>
-    <div class="figwrap"><img src="图/web/scene2.jpg" alt="爬虫馆里，男孩凑在蛇缸玻璃前，一条蟒蛇抬起头" loading="lazy" decoding="async"></div>
+    <div class="figwrap"><picture><source srcset="图/web/webp/scene2.webp" type="image/webp"><img src="图/web/scene2.jpg" alt="爬虫馆里，男孩凑在蛇缸玻璃前，一条蟒蛇抬起头" loading="lazy" decoding="async"></picture></div>
     <div class="ex">
       <div class="lab2"><span>原 文</span><button class="zh-btn">译 文 · 开</button></div>
       <blockquote>If there was one thing the Dursleys hated even more than his asking questions, it was his talking about anything acting in a way it shouldn’t, no matter if it was in a dream or even a cartoon – <a class="j" href="#pt4">they seemed to think he might get dangerous ideas<sup>④</sup></a>.
@@ -452,7 +452,7 @@
   <!-- 场景 3 -->
   <section class="scene">
     <div class="scene-head"><span class="num">03</span><h2>玻璃没了<em class="sen">The Glass Vanished</em></h2><span class="kj">当天下午<em class="ken">That Afternoon</em></span></div>
-    <div class="figwrap"><img src="图/web/scene3.jpg" alt="空掉的蛇缸，玻璃不见了，人群惊散" loading="lazy" decoding="async"></div>
+    <div class="figwrap"><picture><source srcset="图/web/webp/scene3.webp" type="image/webp"><img src="图/web/scene3.jpg" alt="空掉的蛇缸，玻璃不见了，人群惊散" loading="lazy" decoding="async"></picture></div>
     <div class="ex">
       <div class="lab2"><span>原 文</span><button class="zh-btn">译 文 · 开</button></div>
       <blockquote>As the snake shook its head, a deafening shout behind Harry made both of them jump. ‘DUDLEY! MR DURSLEY! COME AND LOOK AT THIS SNAKE! YOU WON’T BELIEVE WHAT IT’S DOING!’ … one second, Piers and Dudley were leaning right up close to the glass, the next, they had leapt back with <span class="w" data-w="howl">howls</span> of horror.
@@ -597,8 +597,9 @@
   });
 
   document.querySelectorAll('.pf img').forEach(function(img){
-    function ok(){ img.parentNode.classList.remove('empty'); img.parentNode.classList.remove('err'); }
-    function bad(){ img.parentNode.classList.add('empty'); img.parentNode.classList.add('err'); }
+    var box = img.closest('.pf') || img.parentNode;
+    function ok(){ box.classList.remove('empty'); box.classList.remove('err'); }
+    function bad(){ box.classList.add('empty'); box.classList.add('err'); }
     img.addEventListener('load', ok);
     img.addEventListener('error', bad);
     if (img.complete) { (img.naturalWidth > 0) ? ok() : bad(); }
