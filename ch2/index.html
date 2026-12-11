@@ -104,6 +104,7 @@
   .num{font-size:11.5px;letter-spacing:.16em;color:var(--gold);padding-bottom:2px}
   .scene-head h2{font-size:21px;font-weight:500;margin:0;letter-spacing:.08em}
   .scene-head .kj{font-size:11.5px;color:var(--ink-3);letter-spacing:.1em;margin-left:auto}
+  .scene-head .sen{font-family:"HP Title EN",Georgia,serif;font-size:12px;letter-spacing:.16em;color:var(--ink-3);margin-left:12px;font-style:normal;font-weight:400}
   .figwrap img{width:100%;display:block}
 
   /* 原文 */
@@ -210,6 +211,12 @@
   .scene-head .num::before{content:"";position:absolute;left:0;top:50%;width:9px;height:1px;background:currentColor;opacity:.55}
   .sec-title{letter-spacing:.26em}
 
+  /* 手记标题的羽毛笔（2026-12-10 她提的） */
+  .note2 .lab{display:flex;align-items:center}
+  .quill{width:14px;height:14px;margin-right:7px;color:var(--gold);flex:0 0 auto}
+  .summary .notetop{margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+  .summary .lab{margin-bottom:0}
+
   @media (prefers-reduced-motion: no-preference){
     .head .kicker{opacity:0;animation:fadeUp .8s cubic-bezier(.22,.61,.36,1) .05s forwards}
     .head h1 .ch{display:inline-block;opacity:0;transform:translateY(11px);filter:blur(5px);animation:chIn .72s cubic-bezier(.2,.72,.3,1) forwards}
@@ -241,9 +248,7 @@
     <span class="kicker">02 Harry Potter and the Philosopher's Stone</span>
     <h1>第二章 · 消失的玻璃</h1>
     <p class="en">Chapter Two · The Vanishing Glass</p>
-    <div class="langrow"><button class="langbtn" id="hookLang">EN</button></div>
-    <p class="hook hook-zh">德思礼夫妇一觉醒来，在门口台阶上发现了他们的外甥。那之后将近十年过去，那个额头带着闪电记号的男孩长到了十岁。那天早上叫醒他的是佩妮姨妈：今天是表哥达力的生日。往常这一天，哈利会被送到费格太太家，因为德思礼夫妇要带宝贝儿子和他的朋友出去——但这一次，情况变了……</p>
-    <p class="hook hook-en hide">Nearly ten years had passed since the Dursleys had woken up to find their nephew on the front step. That little boy with a bolt of lightning on his head had turned ten. That day, he was woken up by Aunt Petunia: it was his cousin Dudley's birthday. Usually on this day, Harry was sent to Mrs Figg's, because Mr and Mrs Dursley would take their darling son and his friend out — but this time, the situation turned out different …</p>
+    <p class="hook">一块玻璃消失了。蛇爬到人在的地方，人跑了。一个孩子又被关了禁闭。</p>
     <div class="rule"></div>
     <i class="dust" style="left:22%;top:38%"></i><i class="dust" style="left:76%;top:30%;animation-delay:1.62s"></i>
   </header>
@@ -258,9 +263,9 @@
   <details class="about">
     <summary>关于这个系列</summary>
     <div class="ab">
-      <p><b>为什么打算读一遍原版</b>电影都看完了，但总刷到有人说影版少了很多原著的细节，于是很想读原著。作为一个哈迷，之前还去北环拍过一支 vlog（视频号那支）。但我脑子里存着的全是电影里的场景——我想更靠近罗琳写下的那个魔法世界。所以，原著安排。</p>
-      <p><b>这个系列怎么走</b>第一季读第一本《哈利·波特与魔法石》，一章一篇，尽量每周一章。每篇挑几段我自己印象最深的原文，把生词和几句值得停一下的句子讲一讲；读完想说什么，写在最后。</p>
-      <p><b>它不是什么</b>不是精读课，不做复杂的语法讲解，也不替你把书总结完。它只是搭个台阶，让原文能读下去，剩下的交给你。如果你也恰好想读哈利·波特，或者想跟我一起读——那就一周一章，把这一季的《魔法石》读完。</p>
+      <p><b>为什么打算读一遍原版</b>电影都看完了，但总刷到有人说影版少了很多原著的细节，于是很想读原著。作为一个哈迷，之前还去北环拍过一支 <a href="https://www.bilibili.com/video/BV1PCWU6rEiV/" target="_blank" rel="noopener">vlog</a>。但我脑子里存着的全是电影里的场景——我想更靠近罗琳写下的那个魔法世界。所以，原著安排。</p>
+      <p><b>这个系列怎么走</b>第一季读第一本《哈利·波特与魔法石》，一章一篇，每周一章。每篇挑几段我自己印象最深的原文，标注生词和几句值得停一下的句子——希望能让你无痛阅读英文原版。最后是我的感想和希望讨论的话题——看完这章再读最好，期待你积极参与讨论。</p>
+      <p>如果你也恰好想读哈利·波特，或者想跟我一起读——那就一周一章，把这一季的《魔法石》读完~</p>
     </div>
   </details>
 
@@ -273,8 +278,8 @@
 
   <!-- 人物 -->
   <section class="sec">
-    <h2 class="sec-title">本章首次登场</h2>
-    <p class="sec-sub">点开卡片，看罗琳第一次写这个人时用的原文。</p>
+    <h2 class="sec-title">这一章里的人</h2>
+    <p class="sec-sub">点开卡片，看原文里是怎么写这个人的。</p>
     <div class="cast">
 
       <div class="card">
@@ -287,7 +292,7 @@
           </div>
         </div>
         <blockquote class="quote">
-          <em>“Harry had a thin face, knobbly knees, black hair and bright-green eyes. He wore round glasses held together with a lot of Sellotape because of all the times Dudley had punched him on the nose.”</em>
+          <em>Harry had a thin face, knobbly knees, black hair and bright-green eyes. He wore round glasses held together with a lot of Sellotape because of all the times Dudley had punched him on the nose.</em>
           哈利有一张瘦长的脸、骨节突出的膝盖、黑头发和亮绿色的眼睛。他戴着一副用很多胶布粘起来的圆眼镜，因为达力揍过他鼻子很多次。
         </blockquote>
         <div class="hint">点开看原文</div>
@@ -303,7 +308,7 @@
           </div>
         </div>
         <blockquote class="quote">
-          <em>“He had a large, pink face, not much neck, small, watery blue eyes and thick, blond hair that lay smoothly on his thick, fat head.”</em>
+          <em>He had a large, pink face, not much neck, small, watery blue eyes and thick, blond hair that lay smoothly on his thick, fat head.</em>
           他有一张粉红色的大脸，脖子几乎没有，一双水汪汪的小蓝眼睛，浓密的金发服服帖帖地铺在他又厚又胖的脑袋上。
         </blockquote>
         <div class="hint">点开看原文</div>
@@ -315,12 +320,12 @@
           <div>
             <h3 class="name">佩妮·德思礼</h3>
             <p class="en-name">Aunt Petunia</p>
-            <p class="desc">哈利的姨妈。第一章里她只有一个背影，这一章第一次开口——全书第一句台词就是从她喉咙里出来的。</p>
+            <p class="desc">哈利的姨妈。第一章她就出过场了：瘦、金发、脖子差不多有常人两倍长——隔着花园围栏盯邻居正合用——还跟弗农说过一句「没有，怎么了」。这一章开头第一声仍然是她的嗓子。</p>
           </div>
         </div>
         <blockquote class="quote">
-          <em>“His Aunt Petunia was awake and it was her shrill voice which made the first noise of the day. ‘Up! Get up! Now!’”</em>
-          佩妮姨妈已经醒了，这一天里的第一个声音就是她尖利的嗓子：“起来！快起来！马上！”
+          <em>His Aunt Petunia was awake and it was her shrill voice which made the first noise of the day. ‘Up! Get up! Now!’</em>
+          佩妮姨妈已经醒了，这一天里的第一个声音就是她尖利的嗓子：‘起来！快起来！马上！’
         </blockquote>
         <div class="hint">点开看原文</div>
       </div>
@@ -331,17 +336,19 @@
   <!-- 本章 -->
   <section>
     <div class="summary">
-      <span class="lab">本 章</span>
-      <p>十年过去了。女贞路上什么都没变，只有壁炉台上那排照片在变——照片里的男孩从一只穿不同颜色小帽子的粉色沙滩球，长成了一个骑自行车、玩游戏机、被妈妈搂着亲的大块头。整间屋子里，没有一处看得出还住着另一个孩子。</p>
-      <p>达力生日这天，一家人为了三十六件还是三十九件礼物折腾了一早上。哈利在厨房煎蛋，被提醒别问问题，被当成空气——唯一让他心里一跳的消息，是费格太太把腿摔断了。</p>
-      <p>动物园的爬虫馆里，一条被敲了一整天玻璃的大蟒蛇，慢慢抬起头，冲哈利眨了下眼。他们聊了几句：它从没去过巴西，它是被养在这儿的。然后达力一把把他推开，玻璃没了。</p>
-      <p class="turn">这一章真正发生的事不是魔法。是一个从来没被回应过的人，第一次被回应了——回应他的还是一条蛇。</p>
+      <div class="notetop"><span class="lab">本 章</span><button class="langbtn" id="introLang">EN</button></div>
+      <div class="intro-zh">
+        <p>德思礼夫妇一觉醒来，在门口台阶上发现了他们的外甥。那之后将近十年过去，那个额头带着闪电记号的男孩长到了十岁。那天早上叫醒他的是佩妮姨妈：今天是表哥达力的生日。往常这一天，哈利会被送到费格太太家，因为德思礼夫妇要带宝贝儿子和他的朋友出去——但这一次，情况变了……</p>
+      </div>
+      <div class="intro-en hide">
+        <p>Nearly ten years had passed since the Dursleys had woken up to find their nephew on the front step. That little boy with a bolt of lightning on his head had turned ten. That day, he was woken up by Aunt Petunia: it was his cousin Dudley's birthday. Usually on this day, Harry was sent to Mrs Figg's, because Mr and Mrs Dursley would take their darling son and his friend out — but this time, the situation turned out different …</p>
+      </div>
     </div>
   </section>
 
   <!-- 场景 1 -->
   <section class="scene">
-    <div class="scene-head"><span class="num">01</span><h2>生日这天早上</h2><span class="kj">女贞路</span></div>
+    <div class="scene-head"><span class="num">01</span><h2>生日这天早上<em class="sen">On the Birthday Day</em></h2><span class="kj">女贞路</span></div>
     <div class="figwrap"><img src="图/web/scene1.jpg" alt="清晨的厨房，桌上堆满礼物，一个瘦小的男孩在煎蛋"></div>
     <div class="ex">
       <div class="lab2"><span>原 文</span><button class="zh-btn">译 文 · 开</button></div>
@@ -352,45 +359,39 @@
       <blockquote>Only the photographs on the mantelpiece really showed how much time had passed. … The room held no sign at all that another boy lived in the house, too.
         <span class="zh">只有壁炉台上的照片才真正显出时间过去了多久。……这间屋子里没有一丝迹象表明，这里还住着另一个男孩。</span>
       </blockquote>
-      <blockquote>‘Up! Get up! Now!’ … ‘Up!’ she <span class="w" data-w="screeched">screeched</span>.
+      <blockquote>‘Up! Get up! Now!’ … ‘Up!’ she <span class="w" data-w="screech">screeched</span>.
         <span class="zh">“起来！快起来！马上！”……“起来！”她尖声叫道。</span>
-      </blockquote>
-      <blockquote>He rolled on to his back and tried to remember the dream he had been having. It had been a good one. There had been a flying motorbike in it.
-        <span class="zh">他翻了个身仰面躺着，努力回想刚才做的梦。那是个好梦。梦里有一辆会飞的摩托车。</span>
       </blockquote>
       <blockquote>Dudley’s birthday – how could he have forgotten? … Harry was used to spiders, because the cupboard under the stairs was full of them, and that was where he slept.
         <span class="zh">达力的生日——他怎么会忘了？……哈利早就习惯了蜘蛛，因为楼梯下的碗柜里到处都是，而他就睡在那儿。</span>
       </blockquote>
-      <blockquote>Perhaps it had something to do with living in a dark cupboard, but Harry had always been small and skinny for his age. He looked even smaller and skinnier than he really was because all he had to wear were old clothes of Dudley’s and Dudley was about four times bigger than he was. … The only thing Harry liked about his own appearance was a very thin scar on his forehead which was shaped like a bolt of lightning.
-        <span class="zh">也许跟住在黑碗柜里有关系，哈利一直比同龄人瘦小。他看上去比实际更瘦更小，因为他能穿的只有达力的旧衣服，而达力的身量差不多是他的四倍。……哈利唯一喜欢自己长相的地方，是额头上那道很细的疤，形状像一道闪电。</span>
-      </blockquote>
-      <blockquote><span class="w" data-w="questions">Don’t ask questions</span> – that was the first rule for a quiet life with the Dursleys.
+      <blockquote>Don’t ask questions – that was the first rule for a quiet life with the Dursleys.
         <span class="zh">不许问问题——这是跟德思礼一家过安生日子的第一条规矩。</span>
       </blockquote>
-      <blockquote>Aunt Petunia often said that Dudley looked like a baby angel – Harry often said that Dudley looked like <a class="j" href="#pt2">a pig in a wig<sup>②</sup></a>. … Dudley, meanwhile, was counting his presents. <a class="j" href="#pt1">His face fell<sup>①</sup></a>.
+      <blockquote>Aunt Petunia often said that Dudley looked like a baby angel – Harry often said that Dudley looked like <a class="j" href="#pt1">a pig in a wig<sup>①</sup></a>. … Dudley, meanwhile, was counting his presents. <a class="j" href="#pt2">His face fell<sup>②</sup></a>.
         <span class="zh">佩妮姨妈常说达力长得像个小天使——哈利常说达力像头戴假发的猪。……达力这时正在数他的礼物。他的脸沉了下来。</span>
       </blockquote>
-      <blockquote>‘All right, thirty-seven then,’ said Dudley, going red in the face. Harry, who could see a huge Dudley <span class="w" data-w="tantrum">tantrum</span> coming on, began wolfing down his bacon as fast as possible in case Dudley turned the table over. Aunt Petunia obviously <span class="w" data-w="scented">scented</span> danger too…
+      <blockquote>‘All right, thirty-seven then,’ said Dudley, going red in the face. Harry, who could see a huge Dudley <span class="w" data-w="tantrum">tantrum</span> coming on, began <span class="w" data-w="wolf">wolfing</span> down his bacon as fast as possible in case Dudley turned the table over. Aunt Petunia obviously <span class="w" data-w="scent">scented</span> danger too…
         <span class="zh">“那好，就三十七件吧。”达力说着，脸涨红了。哈利眼看一场大闹要来了，赶紧尽可能快地把熏肉往嘴里塞，免得达力掀翻桌子。佩妮姨妈显然也嗅到了危险……</span>
       </blockquote>
-      <blockquote>‘Little <span class="w" data-w="tyke">tyke</span> wants his money’s worth, just like his father. Atta boy, Dudley!’ He ruffled Dudley’s hair.
+      <blockquote>‘Little <span class="w" data-w="tyke">tyke</span> wants his money’s worth, just like his father. Atta boy, Dudley!’ He <span class="w" data-w="ruffle">ruffled</span> Dudley’s hair.
         <span class="zh">“这小家伙非要物有所值，跟他爸一个样。好小子，达力！”他揉了揉达力的头发。</span>
       </blockquote>
-      <blockquote>‘Bad news, Vernon,’ she said. ‘Mrs Figg’s broken her leg. She can’t take him.’ … Dudley’s mouth fell open in horror but <a class="j" href="#pt3">Harry’s heart gave a leap<sup>③</sup></a>. … it would be a whole year before he had to look at Tibbles, Snowy, Mr Paws and Tufty again.
+      <blockquote>‘Bad news, Vernon,’ she said. ‘Mrs Figg’s broken her leg. She can’t take him.’ … <a class="j" href="#pt3">Dudley’s mouth fell open in horror but Harry’s heart gave a leap<sup>③</sup></a>. … it would be a whole year before he had to look at Tibbles, Snowy, Mr Paws and Tufty again.
         <span class="zh">“坏消息，弗农，”她说，“费格太太把腿摔断了。她带不了他。”……达力惊得张大了嘴，哈利的心却猛地一跳。……他整整一年都不用再去看提布斯、雪球、爪子先生和毛毛了。</span>
       </blockquote>
     </div>
     <div class="pts">
       <div class="pt" id="pt1">
-        <p class="h"><span class="tag">①</span>His face fell.</p>
+        <p class="h"><span class="tag">①</span>Harry often said that Dudley looked like a pig in a wig.</p>
+        <p class="b">pig 和 wig 押韵，一句话就把达力定了型。前面佩妮说的是 baby angel（小天使），同一个孩子，母亲嘴里和哈利嘴里差了整整一个物种。</p>
+        <p class="b">wig 是假发。a pig in a wig 不是成语，是罗琳自己造的比喻——她造得很省力，只用两个押韵的词。</p>
+      </div>
+      <div class="pt" id="pt2">
+        <p class="h"><span class="tag">②</span>His face fell.</p>
         <p class="b">三个词一张脸。face 和 fall 是固定搭配：脸沉下来、脸色变了，通常是因为听到了坏消息。不说 disappointed，也不说 sad，就说脸往下掉。</p>
         <p class="b">这一段更好玩的地方在上文：达力数到三十六，比去年少两件。两件礼物而已，脸就掉下来了。</p>
         <p class="opt"><b>换个场景用：</b><em>She read the email twice. Her face fell at the second line.</em>（她把邮件读了两遍，读到第二行脸色就变了。）</p>
-      </div>
-      <div class="pt" id="pt2">
-        <p class="h"><span class="tag">②</span>Harry often said that Dudley looked like a pig in a wig.</p>
-        <p class="b">pig 和 wig 押韵，一句话就把达力定了型。前面佩妮说的是 baby angel（小天使），同一个孩子，母亲嘴里和哈利嘴里差了整整一个物种。</p>
-        <p class="b">wig 是假发。a pig in a wig 不是成语，是罗琳自己造的比喻——她造得很省力，只用两个押韵的词。</p>
       </div>
       <div class="pt" id="pt3">
         <p class="h"><span class="tag">③</span>Harry’s heart gave a leap.</p>
@@ -402,29 +403,26 @@
 
   <!-- 场景 2 -->
   <section class="scene">
-    <div class="scene-head"><span class="num">02</span><h2>爬虫馆</h2><span class="kj">动物园</span></div>
+    <div class="scene-head"><span class="num">02</span><h2>爬虫馆<em class="sen">At the Reptile House</em></h2><span class="kj">动物园</span></div>
     <div class="figwrap"><img src="图/web/scene2.jpg" alt="爬虫馆里，男孩凑在蛇缸玻璃前，一条蟒蛇抬起头"></div>
     <div class="ex">
       <div class="lab2"><span>原 文</span><button class="zh-btn">译 文 · 开</button></div>
-      <blockquote>But today, nothing was going to go wrong. It was even worth being with Dudley and Piers to be spending the day somewhere that wasn’t school, his cupboard or Mrs Figg’s cabbage-smelling living-room.
-        <span class="zh">但今天什么都不会出错。就算跟达力和皮尔一起，只要这一天不在学校、不在碗柜、也不在费格太太那间满是卷心菜味的客厅里，就值得。</span>
-      </blockquote>
       <blockquote>If there was one thing the Dursleys hated even more than his asking questions, it was his talking about anything acting in a way it shouldn’t, no matter if it was in a dream or even a cartoon – <a class="j" href="#pt4">they seemed to think he might get dangerous ideas<sup>④</sup></a>.
         <span class="zh">要说德思礼一家比问问题更恨什么，那就是他讲起任何不守规矩的事——哪怕是梦里的，哪怕是动画片里的。他们好像觉得他会因此生出危险的想法。</span>
       </blockquote>
-      <blockquote>After lunch they went to the reptile house. … Dudley quickly found the largest snake in the place. … Dudley stood with his nose pressed against the glass, staring at the <span class="w" data-w="glistening">glistening</span> brown coils.
+      <blockquote>After lunch they went to the reptile house. … Dudley quickly found the largest snake in the place. … Dudley stood with his nose pressed against the glass, staring at the <span class="w" data-w="glisten">glistening</span> brown coils.
         <span class="zh">午饭后他们去了爬虫馆。……达力很快找到了馆里最大的一条蛇。……达力鼻子贴着玻璃站着，盯着那盘泛着光的褐色蛇身。</span>
       </blockquote>
-      <blockquote>‘Make it move,’ he whined at his father. Uncle Vernon tapped on the glass, but <a class="j" href="#pt5">the snake didn’t budge<sup>⑤</sup></a>. ‘Do it again,’ Dudley ordered. … the snake just snoozed on. ‘This is boring,’ Dudley moaned.
+      <blockquote>‘Make it move,’ he <span class="w" data-w="whine">whined</span> at his father. Uncle Vernon tapped on the glass, but <a class="j" href="#pt5">the snake didn’t budge. ‘Do it again,’ Dudley ordered. … the snake just snoozed on<sup>⑤</sup></a>. ‘This is boring,’ Dudley <span class="w" data-w="moan">moaned</span>.
         <span class="zh">“让它动起来。”他冲着父亲哼哼。弗农姨父敲了敲玻璃，可蛇一动不动。“再来。”达力命令道。……蛇只是接着打盹。“真没劲。”达力咕哝着。</span>
       </blockquote>
-      <blockquote>Harry moved in front of the tank and looked intently at the snake. He wouldn’t have been surprised if it had died of boredom itself – no company except stupid people drumming their fingers on the glass trying to disturb it all day long. It was worse than having a cupboard as a bedroom, where the only visitor was Aunt Petunia hammering on the door to wake you up – at least he got to visit the rest of the house.
+      <blockquote>Harry moved in front of the tank and looked intently at the snake. He wouldn’t have been surprised if it had died of <span class="w" data-w="boredom">boredom</span> itself – no company except stupid people <span class="w" data-w="drum">drumming</span> their fingers on the glass trying to disturb it all day long. It was worse than having a cupboard as a bedroom, where the only visitor was Aunt Petunia hammering on the door to wake you up – at least he got to visit the rest of the house.
         <span class="zh">哈利走到玻璃缸前面，专注地看着那条蛇。它就算自己无聊死了，他也不会奇怪——除了整天用手指敲玻璃、想吵醒它的蠢人，它没有任何同伴。这比拿碗柜当卧室还糟，在那儿唯一的访客是佩妮姨妈砸门叫你起床——至少他还能去屋里其他房间转转。</span>
       </blockquote>
       <blockquote>The snake suddenly opened its <span class="w" data-w="beady">beady</span> eyes. Slowly, very slowly, it raised its head until its eyes were on a level with Harry’s. … It winked. … It gave Harry a look that said quite plainly: ‘I get that all the time.’
         <span class="zh">蛇忽然睁开了那双珠子似的眼睛。慢慢地，非常慢地，它抬起头，直到眼睛和哈利的眼睛齐平。……它眨了眨眼。……它看了哈利一眼，那意思明白得很：“我天天都这样。”</span>
       </blockquote>
-      <blockquote>The snake jabbed its tail at a little sign next to the glass. … Boa Constrictor, Brazil. ‘Was it nice there?’ … ‘Oh, I see – so you’ve never been to Brazil?’
+      <blockquote>The snake <span class="w" data-w="jab">jabbed</span> its tail at a little sign next to the glass. … Boa Constrictor, Brazil. ‘Was it nice there?’ … ‘Oh, I see – so you’ve never been to Brazil?’
         <span class="zh">蛇用尾巴尖指了指玻璃旁的一块小牌子。……“巴西，蟒蛇。”“那儿好吗？”……“哦，我明白了——所以你从没去过巴西？”</span>
       </blockquote>
     </div>
@@ -445,14 +443,14 @@
 
   <!-- 场景 3 -->
   <section class="scene">
-    <div class="scene-head"><span class="num">03</span><h2>玻璃没了</h2><span class="kj">当天下午</span></div>
+    <div class="scene-head"><span class="num">03</span><h2>玻璃没了<em class="sen">The Glass Vanished</em></h2><span class="kj">当天下午</span></div>
     <div class="figwrap"><img src="图/web/scene3.jpg" alt="空掉的蛇缸，玻璃不见了，人群惊散"></div>
     <div class="ex">
       <div class="lab2"><span>原 文</span><button class="zh-btn">译 文 · 开</button></div>
-      <blockquote>As the snake shook its head, a deafening shout behind Harry made both of them jump. ‘DUDLEY! MR DURSLEY! COME AND LOOK AT THIS SNAKE! YOU WON’T BELIEVE WHAT IT’S DOING!’ … one second, Piers and Dudley were leaning right up close to the glass, the next, they had leapt back with <span class="w" data-w="howls">howls</span> of horror.
+      <blockquote>As the snake shook its head, a deafening shout behind Harry made both of them jump. ‘DUDLEY! MR DURSLEY! COME AND LOOK AT THIS SNAKE! YOU WON’T BELIEVE WHAT IT’S DOING!’ … one second, Piers and Dudley were leaning right up close to the glass, the next, they had leapt back with <span class="w" data-w="howl">howls</span> of horror.
         <span class="zh">蛇摇头的时候，哈利身后一声震耳的喊叫，把人和蛇都吓了一跳。“达力！德思礼先生！快来看这条蛇！你不会相信它在干什么！”……前一秒皮尔和达力还凑在玻璃跟前，下一秒两人就嚎叫着往后跳开。</span>
       </blockquote>
-      <blockquote>Harry sat up and gasped; the glass front of the boa constrictor’s tank had vanished. The great snake was <span class="w" data-w="uncoiling">uncoiling</span> itself rapidly, slithering out on to the floor – people throughout the reptile house screamed and started running for the exits.
+      <blockquote>Harry sat up and gasped; the glass front of the boa constrictor’s tank had vanished. The great snake was <span class="w" data-w="uncoil">uncoiling</span> itself rapidly, slithering out on to the floor – people throughout the reptile house screamed and started running for the exits.
         <span class="zh">哈利坐起来，倒抽一口冷气：蟒蛇缸正面的玻璃不见了。那条大蛇迅速解开盘卷，滑到地板上——爬虫馆里到处都是尖叫着往出口跑的人。</span>
       </blockquote>
       <blockquote>As the snake slid swiftly past him, <a class="j" href="#pt6">Harry could have sworn<sup>⑥</sup></a> a low, hissing voice said, ‘Brazil, here I come … Thanksss, amigo.’
@@ -486,18 +484,18 @@
   <!-- 手记 -->
   <section>
     <div class="note2">
-      <div class="notetop"><span class="lab">手 记</span><button class="langbtn" id="noteLang">EN</button></div>
+      <div class="notetop"><span class="lab"><svg class="quill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5c-6.2.8-9.9 3.3-11.6 6.1-1.2 2-1.4 3.9-1.4 3.9l-2.9 2.9.9 2.9 2.2-2.6c.5.1 1.1.2 1.8.1 2.4-.2 4.2-1.4 5.6-3.1 2.3-2.9 4-6.6 5.4-10.2z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M8.9 15.1c1.9-2.6 4.2-4.5 7.1-6.1" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".55"/><path d="M4.5 20.5c1.2-1.4 2.4-2.4 3.9-3.2" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".45"/></svg>手 记</span><button class="langbtn" id="noteLang">EN</button></div>
       <div class="note-zh">
         <p>这十年来，在哈利身边总会发生很多怪事儿，而没有一个人愿意相信他。哈利时常被罚睡橱柜，而这个房子里没有另一个男孩生活的痕迹。</p>
         <p>但哈利发现自己似乎能和蛇沟通。即使周围的人不相信他，他仍然找到了可以沟通交流的对象。</p>
         <p>要是拿现代的眼光去看哈利，他的童年似乎可以用惨不忍睹来形容，但在影版哈利·波特中你感受不到那种苦难感。是电影刻意抹去了苦难感吗？在读这章的时候，有一些对比写法，讲德思礼对宝贝儿子的溺爱，也讲他们对哈利的刻薄。这种反差起到一种黑色幽默的效果，淡化了苦难感。</p>
-        <p>很多英雄主义叙事中，英雄都有一个惨兮兮的开始。在现实生活中也许没有那么多英雄，但苦难倒并不少，但这也不妨碍我们做自己的英雄，也不要让苦难捆绑住自己的脚步。也许哪天就会发现，在我们身上也发生了“消失的玻璃”这样神奇的事情，毕竟不是谁都会和蛇对话 ;)</p>
+        <p>很多英雄主义叙事中，英雄都有一个惨兮兮的开始。在现实生活中也许没有那么多英雄，但苦难倒并不少，但这也不妨碍我们做自己的英雄，也不要让苦难捆绑住自己的脚步。也许哪天就会发现，在我们身上也发生了‘消失的玻璃’这样神奇的事情，毕竟不是谁都会和蛇对话 ;)</p>
       </div>
       <div class="note-en hide">
         <p>Over these ten years, strange things kept happening around Harry, and not one person was willing to believe him. He was regularly sent to bed in the cupboard, and the house held no trace of another boy living in it.</p>
         <p>But Harry found that he could talk to a snake. Even if no one around him believed him, he had found someone to talk to.</p>
         <p>Seen through a modern lens, Harry's childhood looks unbearable — yet in the films you never feel that misery. Did the films deliberately erase it? Reading this chapter, I noticed the contrast: the love lavished on the Dursleys' darling son, set against their cruelty to Harry. That contrast produces a kind of black comedy, and the misery gets diluted.</p>
-        <p>In a lot of heroic narratives, the hero starts out wretched. Real life may not have that many heroes, but it has no shortage of hardship — and that doesn't stop us from being our own heroes, or from letting hardship tie our feet. One day we might find that something like “the vanishing glass” has happened to us too. Not everyone gets to talk to a snake ;)</p>
+        <p>In a lot of heroic narratives, the hero starts out wretched. Real life may not have that many heroes, but it has no shortage of hardship — and that doesn't stop us from being our own heroes, or from letting hardship tie our feet. One day we might find that something like ‘the vanishing glass’ has happened to us too. Not everyone gets to talk to a snake ;)</p>
       </div>
       <p class="draft" id="noteDraft">英文为我译的草稿，中文是 Shining 原文（改了两个错字：被发睡→被罚睡，形象→形容）。</p>
     </div>
@@ -507,7 +505,7 @@
   <section>
     <div class="talk">
       <p class="q">你有过感到委屈、苦难或不公平的时候吗？那是怎样的场景？你又是怎样应对的？</p>
-      <p class="tip">Feel free to leave your comments. 有自己的想法也可以提出来。</p>
+      <p class="tip">Feel free to leave your comments.</p>
     </div>
   </section>
 
@@ -567,19 +565,19 @@
   var langZh = true;
   try { langZh = (localStorage.getItem('hp_ch2_lang') !== 'en'); } catch (err) {}
   function paintLang(){
-    document.querySelector('.hook-zh').classList.toggle('hide', !langZh);
-    document.querySelector('.hook-en').classList.toggle('hide', langZh);
+    document.querySelector('.intro-zh').classList.toggle('hide', !langZh);
+    document.querySelector('.intro-en').classList.toggle('hide', langZh);
     document.querySelector('.note-zh').classList.toggle('hide', !langZh);
     document.querySelector('.note-en').classList.toggle('hide', langZh);
     var t = langZh ? 'EN' : '中文';
-    var a = document.getElementById('hookLang'), b = document.getElementById('noteLang');
+    var a = document.getElementById('introLang'), b = document.getElementById('noteLang');
     if (a) a.textContent = t;
     if (b) b.textContent = t;
     var d = document.getElementById('noteDraft');
     if (d) d.classList.toggle('hide', langZh);
   }
   paintLang();
-  ['hookLang','noteLang'].forEach(function(id){
+  ['introLang','noteLang'].forEach(function(id){
     var el = document.getElementById(id);
     if (!el) return;
     el.addEventListener('click', function(e){
@@ -613,16 +611,22 @@
   });
 
   var DICT = {
-    'screeched': {au:'音频/words/screeched.mp3', phr:'She screeched at him.', ipa:'/skriːtʃt/', pos:'v.', zh:'尖声叫；发出刺耳的叫声', ext:'scream 是叫，screech 更刺——像刹车、像门轴。佩妮姨妈这一章的每一句话几乎都是 screeched、snapped、snarled。'},
-    'questions': {au:'音频/words/questions.mp3', phr:'Don’t ask questions.', ipa:'/ˈkwestʃənz/', pos:'n.', zh:'问题（复数）', ext:'“Don’t ask questions” 不是哈利家的规矩，是德思礼家的。这一句独立成段，全书只出现两次，两次都在哈利最想知道答案的时候。'},
+    'screech': {au:'音频/words/screeched.mp3', phr:'She screeched at him.', ipa:'/skriːtʃ/', pos:'v.', zh:'尖声叫；发出刺耳的叫声', ext:'scream 是叫，screech 更刺——像刹车、像门轴。佩妮姨妈这一章的每一句话几乎都是 screeched、snapped、snarled。'},
+    'wolf': {au:'音频/words/wolf.mp3', phr:'He wolfed down his bacon.', ipa:'/wʊlf/', pos:'v.', zh:'狼吞虎咽地吃', ext:'wolf 本来是"狼"，当动词用就是"像狼一样往嘴里塞"。wolf down 是最常见的搭配，中间可以插宾语：wolf his breakfast down。哈利的动作快，是因为他预感到桌子要被掀了。'},
     'tantrum': {au:'音频/words/tantrum.mp3', phr:'She threw a tantrum.', ipa:'/ˈtæntrəm/', pos:'n.', zh:'（孩子）发脾气、撒泼', ext:'固定搭配是 throw/have a tantrum。成年人的暴怒不叫 tantrum，这个词天生带着"没道理地闹"的意思，所以用在这章的达力身上正合适。'},
-    'scented': {au:'音频/words/scented.mp3', phr:'She scented danger.', ipa:'/ˈsentɪd/', pos:'v.', zh:'嗅到；察觉到', ext:'scent 本来是名词（气味），当动词用就是"闻到、嗅出"。英语里"察觉危险"常用这个动作：scent danger、smell trouble。'},
+    'scent': {au:'音频/words/scented.mp3', phr:'She scented danger.', ipa:'/sent/', pos:'v.', zh:'嗅到；察觉到', ext:'scent 本来是名词（气味），当动词用就是"闻到、嗅出"。英语里"察觉危险"常用这个动作：scent danger、smell trouble。'},
     'tyke': {au:'音频/words/tyke.mp3', phr:'Little tyke wants his money’s worth.', ipa:'/taɪk/', pos:'n.', zh:'小家伙（多指淘气的孩子）', ext:'英式口语，带点宠溺也带点无奈。弗农姨父说这话时，达力刚要完第三十九件礼物。'},
-    'glistening': {au:'音频/words/glistening.mp3', phr:'Glistening brown coils.', ipa:'/ˈɡlɪsnɪŋ/', pos:'adj.', zh:'闪闪发亮的（多指潮湿、油亮的表面）', ext:'glisten 专指那种带水光、油光的亮：汗、露水、蛇皮。跟 shine 不同，glisten 一定要有"湿"的意思。'},
+    'glisten': {au:'音频/words/glistening.mp3', phr:'Glistening brown coils.', ipa:'/ˈɡlɪsən/', pos:'v.', zh:'闪闪发亮（多指潮湿、油亮的表面）', ext:'glisten 专指那种带水光、油光的亮：汗、露水、蛇皮。跟 shine 不同，glisten 一定要有"湿"的意思。'},
     'beady': {au:'音频/words/beady.mp3', phr:'It opened its beady eyes.', ipa:'/ˈbiːdi/', pos:'adj.', zh:'（眼睛）小而圆、亮得像珠子的', ext:'bead 是珠子。beady eyes 通常形容鸟、蛇、老鼠这类小动物，带一点"盯着你不动"的感觉。'},
-    'howls': {au:'音频/words/howls.mp3', phr:'They leapt back with howls of horror.', ipa:'/haʊlz/', pos:'n.', zh:'嚎叫；长声尖叫', ext:'howl 比 scream 更接近动物的叫声——狼嚎、风嚎都是它。一群孩子同时尖叫着后退，用 howls 正合适。'},
-    'uncoiling': {au:'音频/words/uncoiling.mp3', phr:'The snake was uncoiling itself.', ipa:'/ˌʌnˈkɔɪlɪŋ/', pos:'v.', zh:'（把盘着的身体）展开、松开', ext:'coil 是盘起来的一卷（也指弹簧、线圈），un- 表示反向。蛇醒来第一件事就是把盘着的身子松开——这个动作本身就说明它要动了。'},
-    'gibber': {au:'音频/words/gibber.mp3', phr:'They could only gibber.', ipa:'/ˈdʒɪbə/', pos:'v.', zh:'结结巴巴说不出整话', ext:'形容吓坏了或者脑子跟不上嘴的样子。同源的 gibberish 就是"胡话"。达力和皮尔事后吹牛吹得很溜，当着园长只会 gibber。'}
+    'howl': {au:'音频/words/howls.mp3', phr:'They leapt back with howls of horror.', ipa:'/haʊl/', pos:'n.', zh:'嚎叫；长声尖叫', ext:'howl 比 scream 更接近动物的叫声——狼嚎、风嚎都是它。一群孩子同时尖叫着后退，用 howls 正合适。'},
+    'uncoil': {au:'音频/words/uncoiling.mp3', phr:'The snake was uncoiling itself.', ipa:'/ˌʌnˈkɔɪl/', pos:'v.', zh:'（把盘着的身体）展开、松开', ext:'coil 是盘起来的一卷（也指弹簧、线圈），un- 表示反向。蛇醒来第一件事就是把盘着的身子松开——这个动作本身就说明它要动了。'},
+    'gibber': {au:'音频/words/gibber.mp3', phr:'They could only gibber.', ipa:'/ˈdʒɪbə/', pos:'v.', zh:'结结巴巴说不出整话', ext:'形容吓坏了或者脑子跟不上嘴的样子。同源的 gibberish 就是"胡话"。达力和皮尔事后吹牛吹得很溜，当着园长只会 gibber。'},
+    'ruffle': {au:'音频/words/ruffle.mp3', phr:'He ruffled Dudley’s hair.', ipa:'/ˈrʌfl/', pos:'v.', zh:'（用手）把头发弄乱、揉一揉', ext:'ruffle 是"弄皱、弄乱"，ruffle somebody’s hair 是长辈对小辈的亲昵动作。同一个动作，弗农是对达力做的，哈利这一章里没有一个人这样对他。'},
+    'whine': {au:'音频/words/whine.mp3', phr:'He whined at his father.', ipa:'/waɪn/', pos:'v.', zh:'拖长了调子哼哼、抱怨', ext:'whine 是又细又长的抱怨，比 complain 多一层“赖着不放”。这一章里佩妮是 screeched，达力是 whined——谁用什么嗓子，罗琳都分好了。'},
+    'moan': {au:'音频/words/moan.mp3', phr:'‘This is boring,’ Dudley moaned.', ipa:'/məʊn/', pos:'v.', zh:'嘟囔着抱怨；呻吟', ext:'moan 本来是疼的时候发出的低哼，用来抱怨就成了“拉着长声说”。它比 mutter 大声，带着“就是要让你听见”的意思。'},
+    'boredom': {au:'音频/words/boredom.mp3', phr:'He nearly died of boredom.', ipa:'/ˈbɔːdəm/', pos:'n.', zh:'无聊、腻烦', ext:'bored 是形容词，boredom 是它的名词。die of boredom、bored to death 都是“无聊死了”——英语把无聊当成能致命的东西来说。'},
+    'drum': {au:'音频/words/drum.mp3', phr:'Drumming their fingers on the glass.', ipa:'/drʌm/', pos:'v.', zh:'（用手指）连续地敲', ext:'drum 本义是鼓，作动词就是“像敲鼓一样一下下敲”。drum your fingers on the table 是等得不耐烦时最典型的动作。这一段里还有 tapped、rapped、hammering，全章都在敲。'},
+    'jab': {au:'音频/words/jab.mp3', phr:'The snake jabbed its tail at a sign.', ipa:'/dʒæb/', pos:'v.', zh:'猛戳、急戳一下', ext:'jab 是短促有力的一戳，比 point 多了力道——打针叫 jab，拳击里的刺拳也叫 jab。蛇没有手，用尾巴尖戳一下牌子，正合适。'}
   };
 
   // 发音：浏览器自带语音作回退
