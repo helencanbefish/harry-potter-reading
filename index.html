@@ -191,7 +191,7 @@
   @font-face{font-family:"HP Title CN";src:url("字体/hp-title-cn.woff2") format("woff2");font-display:swap}
   @font-face{font-family:"HP Title EN";src:url("字体/hp-title-en.woff2") format("woff2");font-display:swap}
   .head h1{font-family:"HP Title CN",Georgia,"Songti SC","Source Han Serif SC",serif;font-size:38px;font-weight:400;letter-spacing:.08em;line-height:1.52}
-  .head .en{font-family:"HP Title EN",Georgia,serif;font-size:14px;letter-spacing:.18em;text-transform:none}
+  .head .en{font-family:"HP Title EN",Georgia,serif;font-size:14px;letter-spacing:.18em;text-transform:uppercase}
 
   /* 唯一的一条分割线：页头与「关于这个系列」之间 */
   .about{margin:0 44px 0;border-top:0;padding-top:18px}
@@ -204,6 +204,8 @@
   .scene-head h2{letter-spacing:.14em;font-size:20.5px}
   .scene-head .num{position:relative;padding-left:16px;color:var(--gold)}
   .scene-head .num::before{content:"";position:absolute;left:0;top:50%;width:9px;height:1px;background:currentColor;opacity:.55}
+  .scene-head .sen{font-family:"HP Title EN",Georgia,serif;font-size:12px;letter-spacing:.16em;color:var(--ink-3);margin-left:12px;font-style:normal;font-weight:400;text-transform:uppercase}
+  .scene-head .kj .ken{font-family:"HP Title EN",Georgia,serif;font-size:10.5px;letter-spacing:.16em;margin-left:9px;font-style:normal;text-transform:uppercase;color:var(--ink-3);opacity:.9}
   .sec-title{letter-spacing:.26em}
 
   @media (prefers-reduced-motion: no-preference){
@@ -340,7 +342,7 @@
 
   <!-- 场景 1 -->
   <section class="scene">
-    <div class="scene-head"><span class="num">01</span><h2>女贞路上的一天</h2><span class="kj">清晨</span></div>
+    <div class="scene-head"><span class="num">01</span><h2>女贞路上的一天<em class="sen">A Day on Privet Drive</em></h2><span class="kj">清晨<em class="ken">Early Morning</em></span></div>
     <div class="figwrap"><img src="图/web/scene1.jpg" alt="清晨的女贞路，虎斑猫坐在矮墙上"></div>
     <div class="ex">
       <div class="lab2"><span>原 文</span><button class="zh-btn" id="zhBtn">译 文 · 开</button></div>
@@ -377,7 +379,7 @@
 
   <!-- 场景 2 -->
   <section class="scene">
-    <div class="scene-head"><span class="num">02</span><h2>深夜的会面</h2><span class="kj">当夜</span></div>
+    <div class="scene-head"><span class="num">02</span><h2>深夜的会面<em class="sen">A Meeting at Night</em></h2><span class="kj">当夜<em class="ken">That Night</em></span></div>
     <div class="figwrap"><img src="图/web/scene2.jpg" alt="深夜，邓布利多站在矮墙边对着虎斑猫说话"></div>
     <div class="ex">
       <div class="lab2"><span>原 文</span><button class="zh-btn" id="zhBtn2">译 文 · 开</button></div>
@@ -421,7 +423,7 @@
 
   <!-- 场景 3 -->
   <section class="scene">
-    <div class="scene-head"><span class="num">03</span><h2>台阶上的那一夜</h2><span class="kj">午夜</span></div>
+    <div class="scene-head"><span class="num">03</span><h2>台阶上的那一夜<em class="sen">The Night on the Doorstep</em></h2><span class="kj">午夜<em class="ken">Midnight</em></span></div>
     <div class="figwrap"><img src="图/web/scene3.jpg" alt="门口石阶上的襁褓与信"></div>
     <div class="ex">
       <div class="lab2"><span>原 文</span><button class="zh-btn" id="zhBtn3">译 文 · 开</button></div>
