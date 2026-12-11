@@ -80,8 +80,10 @@
   .card .top{display:flex;gap:14px;align-items:flex-start;flex:1 1 auto}
   .pf{width:92px;height:92px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:var(--paper-2);border:1px solid var(--line);position:relative}
   .pf img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.10) translateY(5%)}
-  .pf.empty img{display:none}
-  .pf.empty::after{content:"待补图";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:var(--ink-3);letter-spacing:.08em}
+  .pf img{transition:opacity .35s ease}
+  .pf.empty img{opacity:0}
+  .pf.empty::after{content:"加载中";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:var(--ink-3);letter-spacing:.08em}
+  .pf.err::after{content:"图片没能加载"}
   .card .name{font-size:16.5px;font-weight:600;margin:0 0 3px;letter-spacing:.03em}
   .card .en-name{font-size:11.5px;color:var(--ink-3);letter-spacing:.05em;margin:0 0 9px}
   .card .desc{font-size:12.8px;line-height:1.9;color:var(--ink-2);margin:0}
@@ -595,8 +597,8 @@
   });
 
   document.querySelectorAll('.pf img').forEach(function(img){
-    function ok(){ img.parentNode.classList.remove('empty'); }
-    function bad(){ img.parentNode.classList.add('empty'); }
+    function ok(){ img.parentNode.classList.remove('empty'); img.parentNode.classList.remove('err'); }
+    function bad(){ img.parentNode.classList.add('empty'); img.parentNode.classList.add('err'); }
     img.addEventListener('load', ok);
     img.addEventListener('error', bad);
     if (img.complete) { (img.naturalWidth > 0) ? ok() : bad(); }
