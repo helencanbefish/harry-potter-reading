@@ -46,6 +46,9 @@
   .langbtn:hover{border-color:rgba(44,74,62,.5);color:var(--green)}
   .hide{display:none !important}
 
+  /* 正文里的链接：墨绿 + 金色虚线，不用浏览器默认蓝 */
+  .about a{color:var(--green);text-decoration:none;border-bottom:1px solid rgba(176,139,69,.45);padding-bottom:1px;transition:border-color .2s,color .2s}
+  .about a:hover{color:var(--gold);border-color:var(--gold)}
   /* 关于这个系列 */
   .about{margin:0 44px 0;padding-top:18px}
   .about summary{cursor:pointer;font-size:11.5px;letter-spacing:.18em;color:var(--ink-3);list-style:none}
