@@ -79,7 +79,7 @@
   .card:hover{border-color:rgba(44,74,62,.32)}
   .card .top{display:flex;gap:14px;align-items:flex-start;flex:1 1 auto}
   .pf{width:92px;height:92px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:var(--paper-2);border:1px solid var(--line);position:relative}
-  .pf img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.18);transform-origin:50% 42.5%}
+  .pf img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.10) translateY(5%)}
   .pf.empty img{display:none}
   .pf.empty::after{content:"待补图";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:var(--ink-3);letter-spacing:.08em}
   .card .name{font-size:16.5px;font-weight:600;margin:0 0 3px;letter-spacing:.03em}
@@ -174,7 +174,10 @@
   .foot{margin:76px 44px 0;padding-top:30px;border-top:1px solid var(--line);text-align:center}
   .foot .discl{margin:26px 0 0;font-size:11.5px;letter-spacing:.06em;color:#8C8477;line-height:1.7}
   .foot .end{font-size:11.5px;letter-spacing:.26em;color:var(--ink-3)}
-  .foot .next{font-size:13.5px;color:var(--ink-2);margin-top:16px;letter-spacing:.04em}
+  .foot .next{font-size:13.5px;color:var(--ink-2);margin-top:10px;letter-spacing:.04em}
+  .foot .prev{font-size:13.5px;color:var(--ink-2);margin-top:16px;letter-spacing:.04em}
+  .foot .prev a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(176,139,69,.5);padding-bottom:1px;transition:color .2s,border-color .2s}
+  .foot .prev a:hover{color:var(--green);border-color:var(--green)}
 
   @media (max-width:620px){
     .head{padding:48px 22px 30px}
@@ -511,6 +514,7 @@
 
   <div class="foot">
     <div class="end">第 二 章 · 完</div>
+    <div class="prev">上一章 · <a href="../">第一章　大难不死的男孩</a></div>
     <div class="next">下一章 · 猫头鹰带来的信（The Letters from No One）</div>
     <p class="discl">本页插图为 AI 生成，仅作阅读情境示意。</p>
   </div>
